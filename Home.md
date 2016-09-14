@@ -1,4 +1,4 @@
 # Welcome to the blockchain2graph wiki!
 
 ## General
-* Installation
+* [Installation](https://github.com/straumat/blockchain2graph/wiki/Installation)
