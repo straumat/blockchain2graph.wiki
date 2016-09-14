@@ -1,4 +1,4 @@
-Welcome to the blockchain2graph wiki!
+# Welcome to the blockchain2graph wiki!
 
 # General
 * Installation
