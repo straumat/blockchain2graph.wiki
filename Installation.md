@@ -1,20 +1,16 @@
 ## Installation & Configuration.
 
 ### Debian server.
-We choosed a [Debian Jessie](https://www.debian.org/releases/jessie/). 
+We choosed a [Debian Jessie](https://www.debian.org/releases/jessie/), you can download it [here](https://www.debian.org/distrib/netinst).
 
-To install the required packages, we have to add some repositories with the following commands : 
-`
-echo "deb http://ppa.launchpad.net/webupd8team/java/ubuntu xenial main" | tee /etc/apt/sources.list.d/webupd8team-java.list
-echo "deb-src http://ppa.launchpad.net/webupd8team/java/ubuntu xenial main" | tee -a /etc/apt/sources.list.d/webupd8team-java.list
-apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys EEA14886
-wget -O - http://debian.neo4j.org/neotechnology.gpg.key | apt-key add -
-echo 'deb http://debian.neo4j.org/repo stable/' > /etc/apt/sources.list.d/neo4j.list
-`
-
-
+We need some packages to be installed in order to make blockchain2graph, you just have to type : 
+`apt-get install build-essential autoconf libssl-dev libboost-dev libboost-chrono-dev libboost-filesystem-dev libboost-program-options-dev libboost-system-dev libboost-test-dev libboost-thread-dev git libtool shtool autogen pkg-config vim libevent-dev`
 
 ### Bitcoin core.
+Bitcoin core is not available as a package so we are going to download sources, compile it make it a daemon.
+
+#### First step : get the sources.
+
 
 ### Java.
 
