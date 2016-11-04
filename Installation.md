@@ -3,14 +3,28 @@
 ### Debian server.
 We choosed a [Debian Jessie](https://www.debian.org/releases/jessie/), you can download it [here](https://www.debian.org/distrib/netinst).
 
-We need some packages to be installed in order to make blockchain2graph, you just have to type : 
+We need some packages to be installed in order to make blockchain2graph work, you can install them with this command : 
 `apt-get install build-essential autoconf libssl-dev libboost-dev libboost-chrono-dev libboost-filesystem-dev libboost-program-options-dev libboost-system-dev libboost-test-dev libboost-thread-dev git libtool shtool autogen pkg-config vim libevent-dev`
 
-### Bitcoin core.
+### Bitcoin core (0.13).
 Bitcoin core is not available as a package so we are going to download sources, compile it make it a daemon.
 
 #### First step : get the sources.
+`cd /root
+git clone -b 0.13 https://github.com/bitcoin/bitcoin.git`
 
+#### Second step : Compile and install.
+`cd /root/bitcoin
+./autogen.sh
+./configure --without-gui --disable-wallet
+make && make install`
+
+#### Third step : Create a system user.
+`useradd -s /usr/sbin/nologin -r -m -d /home/bitcoin bitcoind`
+
+#### Fourth step : bitcoind configuration.
+
+``
 
 ### Java.
 
