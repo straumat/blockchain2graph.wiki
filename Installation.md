@@ -23,7 +23,7 @@ Bitcoin core is not available as a package so we are going to download sources, 
 `useradd -s /usr/sbin/nologin -r -m -d /home/bitcoin bitcoind`
 
 #### Fourth step : bitcoind configuration.
-
+<script src="https://gist.github.com/straumat/7817e3655d950ac34acfe032c9baf7c2.js"></script>
 ``
 
 ### Java.
