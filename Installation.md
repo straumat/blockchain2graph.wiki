@@ -7,7 +7,7 @@ We need some packages to be installed in order to make blockchain2graph work, yo
 `apt-get install build-essential module-assistant autoconf libssl-dev libboost-dev libboost-chrono-dev libboost-filesystem-dev libboost-program-options-dev libboost-system-dev libboost-test-dev libboost-thread-dev git libtool shtool autogen pkg-config vim libevent-dev;apt-get update;apt-get upgrade`
 
 ### Bitcoin core (0.13).
-Bitcoin core is not available as a package so we are going to download sources, compile it make it a daemon.
+Bitcoin core is not available as a package so we are going to download sources, build them and create a Linux daemon.
 
 #### First step : get the sources.
 `cd /root`  
