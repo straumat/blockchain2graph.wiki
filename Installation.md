@@ -10,7 +10,7 @@ We need some packages to be installed in order to make blockchain2graph work, yo
 Bitcoin core is not available as a package so we are going to download sources, compile it make it a daemon.
 
 #### First step : get the sources.
-`cd /root
+`cd /root  
 git clone -b 0.13 https://github.com/bitcoin/bitcoin.git`
 
 #### Second step : Compile and install.
