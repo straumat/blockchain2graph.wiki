@@ -14,10 +14,10 @@ Bitcoin core is not available as a package so we are going to download sources, 
 `git clone -b 0.13 https://github.com/bitcoin/bitcoin.git`
 
 #### Second step : Compile and install.
-`cd /root/bitcoin
-./autogen.sh
-./configure --without-gui --disable-wallet
-make && make install`
+`cd /root/bitcoin`  
+`./autogen.sh`  
+`./configure --without-gui --disable-wallet`  
+`make && make install`
 
 #### Third step : Create a system user.
 `useradd -s /usr/sbin/nologin -r -m -d /home/bitcoin bitcoind`
