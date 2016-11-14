@@ -30,10 +30,12 @@ Let's start by creating the directory : `mkdir /home/bitcoin/.bitcoin` and after
 ### Java (8).
 
 #### First step : Add Java 8 PPA.
-You need to add webupd8team Java PPA repository in your systemby creating a file `/etc/apt/sources.list.d/java-8-debian.list`.
-
+You need to add webupd8team Java PPA repository in your system by creating a file `/etc/apt/sources.list.d/java-8-debian.list` with the two following commands :
 `echo "deb http://ppa.launchpad.net/webupd8team/java/ubuntu trusty main" > /etc/apt/sources.list.d/java-8-debian.list`
 `echo "deb-src http://ppa.launchpad.net/webupd8team/java/ubuntu trusty main" >> /etc/apt/sources.list.d/java-8-debian.list`
+
+Then, you can import GPG key on your system for validate packages before installing them : 
+`apt-key adv --keyserver keyserver.ubuntu.com --recv-keys EEA14886`
 
 ### Neo4j.
 
