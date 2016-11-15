@@ -37,7 +37,9 @@ You need to add webupd8team Java PPA repository in your system by creating a fil
 Then, you can import GPG key on your system for validate packages before installing them :   
 `apt-key adv --keyserver keyserver.ubuntu.com --recv-keys EEA14886`
 
-To finish, juste update the sources `apt-get update`.
+#### Second step : install.
+Now use the following command to update apt cache and install Java 8 on your Debian system :   
+`apt-get update;apt-get install oracle-java8-installer`
 
 ### Neo4j.
 
