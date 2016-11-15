@@ -4,7 +4,7 @@
 We choosed a [Debian Jessie](https://www.debian.org/releases/jessie/), you can download it [here](https://www.debian.org/distrib/netinst).
 
 We need some packages to be installed in order to make blockchain2graph work, you can install them with this command : 
-`apt-get install build-essential module-assistant autoconf libssl-dev libboost-dev libboost-chrono-dev libboost-filesystem-dev libboost-program-options-dev libboost-system-dev libboost-test-dev libboost-thread-dev git libtool shtool autogen pkg-config vim libevent-dev;apt-get update;apt-get upgrade`
+`apt-get install build-essential module-assistant autoconf libssl-dev libboost-dev libboost-chrono-dev libboost-filesystem-dev libboost-program-options-dev libboost-system-dev libboost-test-dev libboost-thread-dev git libtool shtool autogen pkg-config vim libevent-dev wget;apt-get update;apt-get upgrade`
 
 ### Bitcoin core (0.13).
 Bitcoin core is not available as a package so we are going to download sources, build them and create a Linux daemon.
@@ -39,7 +39,17 @@ Then, you can import GPG key on your system for validate packages before install
 
 #### Second step : install.
 Now use the following command to update apt cache and install Java 8 on your Debian system :   
-`apt-get update;apt-get install oracle-java8-installer`
+`apt-get update;apt-get install oracle-java8-installer;apt-get install oracle-java8-set-default`
+
+### Third step : verify Java version.
+At this stage you have installed oracle Java on your Debian system. Use the following command to verify installed version of Java on your system :   
+`java -version`
+
+You should see something like that appears : 
+`java version "1.8.0_111"   
+Java(TM) SE Runtime Environment (build 1.8.0_111-b14)   
+Java HotSpot(TM) 64-Bit Server VM (build 25.111-b14, mixed mode)`   
+
 
 ### Neo4j.
 
