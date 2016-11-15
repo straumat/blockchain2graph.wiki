@@ -52,12 +52,28 @@ Java(TM) SE Runtime Environment (build 1.8.0_111-b14)
 Java HotSpot(TM) 64-Bit Server VM (build 25.111-b14, mixed mode)
 ```
 
-### Neo4j.
+### Neo4j (3.0).
+
+#### First step : Add the repository.
+To use the repository add it to the list of sources with the command : 
+`
+wget -O - https://debian.neo4j.org/neotechnology.gpg.key | apt-key add -
+echo 'deb http://debian.neo4j.org/repo stable/' | tee /etc/apt/sources.list.d/neo4j.list
+apt-get update
+`
+
+#### Second step : Install.
+To install neo4j juste type : 
+`
+apt-get install neo4j
+`
+
+
 
 ### Tomcat (7).
 
 #### First step : Make a link.
-You ahve to create a link for Tomcat to find the Java sdk with the command : 
+You have to create a link for Tomcat to find the Java sdk with the command : 
 `ln -s /usr/lib/jvm/java-8-oracle /usr/lib/jvm/default-java`
 
 #### Second step : Install Tomcat
