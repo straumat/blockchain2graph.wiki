@@ -46,10 +46,11 @@ At this stage you have installed oracle Java on your Debian system. Use the foll
 `java -version`
 
 You should see something like that appears : 
-`java version "1.8.0_111"  
-Java(TM) SE Runtime Environment (build 1.8.0_111-b14)    
-Java HotSpot(TM) 64-Bit Server VM (build 25.111-b14, mixed mode)`   
-
+```
+java version "1.8.0_111"
+Java(TM) SE Runtime Environment (build 1.8.0_111-b14)
+Java HotSpot(TM) 64-Bit Server VM (build 25.111-b14, mixed mode)
+```
 
 ### Neo4j.
 
