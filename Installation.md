@@ -42,7 +42,7 @@ Now use the following command to update apt cache and install Java 8 on your Deb
 `apt-get update;apt-get install oracle-java8-installer;apt-get install oracle-java8-set-default`
 
 ### Third step : verify Java version.
-At this stage you have installed oracle Java on your Debian system. Use the following command to verify installed version of Java on your system :   
+At this stage you have installed oracle Java on your Debian system. Use the following command to verify installed version of Java on your system :  
 `java -version`
 
 You should see something like that appears : 
@@ -54,7 +54,15 @@ Java HotSpot(TM) 64-Bit Server VM (build 25.111-b14, mixed mode)
 
 ### Neo4j.
 
-### Tomcat.
+### Tomcat (7).
+
+#### First step : Make a link.
+You ahve to create a link for Tomcat to find the Java sdk with the command : 
+`ln -s /usr/lib/jvm/java-8-oracle /usr/lib/jvm/default-java`
+
+#### Second step : Install Tomcat
+Luckily, Tomcat is included in the default Debian repositories. To get the basic package, we can update our package source list and then install the main package with the command : 
+`apt-get update;apt-get install tomcat7`
 
 ### Blockchain2graph.
 
