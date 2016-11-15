@@ -52,6 +52,10 @@ Java(TM) SE Runtime Environment (build 1.8.0_111-b14)
 Java HotSpot(TM) 64-Bit Server VM (build 25.111-b14, mixed mode)
 ```
 
+#### Fourth step : Make a link.
+You have to create a link to allow deamon to find the Java sdk : 
+`ln -s /usr/lib/jvm/java-8-oracle /usr/lib/jvm/default-java`
+
 ### Neo4j (3.0).
 
 #### First step : Add the repository.
@@ -68,15 +72,15 @@ To install neo4j juste type :
 apt-get install neo4j
 `
 
+#### Third step : Change login & password.
 
+
+#### Fourth step : Check if neo4j is running.
+On the commande line, just type `neo4j statuts`, you should get a reponse looking like that : `Neo4j is already running (pid 1349).`
 
 ### Tomcat (7).
 
-#### First step : Make a link.
-You have to create a link for Tomcat to find the Java sdk with the command : 
-`ln -s /usr/lib/jvm/java-8-oracle /usr/lib/jvm/default-java`
-
-#### Second step : Install Tomcat
+#### First step : Install Tomcat
 Luckily, Tomcat is included in the default Debian repositories. To get the basic package, we can update our package source list and then install the main package with the command : 
 `apt-get update;apt-get install tomcat7`
 
