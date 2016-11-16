@@ -41,7 +41,7 @@ Then, you can import GPG key on your system for validate packages before install
 Now use the following command to update apt cache and install Java 8 on your Debian system :   
 `apt-get update;apt-get install oracle-java8-installer;apt-get install oracle-java8-set-default`
 
-### Third step : verify Java version.
+#### Third step : verify Java version.
 At this stage you have installed oracle Java on your Debian system. Use the following command to verify installed version of Java on your system :  
 `java -version`
 
