@@ -3,7 +3,7 @@ We choosed a [Debian Jessie](https://www.debian.org/releases/jessie/) distributi
 
 We need some packages to be installed in order to make blockchain2graph work, you can install them with this command :
 ```
-apt-get install build-essential module-assistant autoconf libssl-dev libboost-dev libboost-chrono-dev libboost-filesystem-dev libboost-program-options-dev libboost-system-dev libboost-test-dev libboost-thread-dev git libtool shtool autogen pkg-config vim libevent-dev wget;apt-get update;apt-get upgrade
+apt-get install build-essential module-assistant autoconf libssl-dev libboost-dev libboost-chrono-dev libboost-filesystem-dev libboost-program-options-dev libboost-system-dev libboost-test-dev libboost-thread-dev git libtool shtool autogen pkg-config vim libevent-dev wget curl;apt-get update;apt-get upgrade
 ```
 
 ## Bitcoin core (release 0.13).
@@ -88,18 +88,32 @@ To install neo4j juste type :
 apt-get install neo4j
 ```
 
-### Third step : Change login & password.
-
-
-### Fourth step : Check if neo4j is running.
+### Third step : Check if neo4j is running.
 On the commande line, just type `neo4j statuts`, you should get a reponse looking like that : `Neo4j is already running (pid 1349).`
+
+### Fourth step : Change database password.
+To change the neo4J default password, use the command line :
+```
+curl -H "Content-Type: application/json" -X POST -d '{"password":"YOUR_NEW_PASSWORD"}' -u neo4j:neo4j http://localhost:7474/user/neo4j/password
+```
 
 ## Tomcat (release 8).
 
-### First step : Install Tomcat
+### First step : Install Tomcat.
 Luckily, Tomcat is included in the default Debian repositories. To get the basic package, we can update our package source list and then install the main package with the command :
 ```
 apt-get update;apt-get install tomcat8
+```
+
+### Second step : Check if Tomcat is running.
+You can check if Tomcat is running, you can type : `service tomcat8 status`
+
+You should get a reply like :
+```
+● tomcat8.service - LSB: Start Tomcat.
+   Loaded: loaded (/etc/init.d/tomcat8)
+   Active: active (running) since mer. 2016-11-16 22:32:02 CET; 26min ago
+  Process: 2012 ExecStart=/etc/init.d/tomcat8 start (code=exited, status=0/SUCCESS)
 ```
 
 ## Blockchain2graph.
@@ -123,6 +137,17 @@ Edit it with your favorite editor :
 ```
 vim WEB-INF/classes/application.properties
 ```
+Here are the configuration parameter you can change :
+* `blockchain2graph.address` : .
+* `blockchain2graph.port` : .
+* `blockchain2graph.date.format` : .
+* `blockchain2graph.batch.enabled` : .
+* `bitcoind.hostname` : .
+* `bitcoind.port` : .
+* `bitcoind.username` : .
+* `bitcoind.password` : .
+* `spring.data.neo4j.uri` : .
+
 
 Put it back into the blockchain2graph war with the command :
 ```
