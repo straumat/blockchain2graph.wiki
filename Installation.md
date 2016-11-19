@@ -224,7 +224,10 @@ mv blockchain2graph.war /var/lib/tomcat8/webapps
 ```
 
 ### Check if blockchain2graph is running.
-You can now connect to the blockchain2graph console at : `http://YOUR_IP:8080/blockchain2graph/`
+You can now connect to the blockchain2graph console at : `http://YOUR_IP:8080/blockchain2graph/`.
+
+You should see something like this : 
+[[https://github.com/straumat/blockchain2graph/blob/gh-pages/images/b2g-console-screenshot.png]]
 
 If it's not working, you can check the tomcat logs by looking at the file `/var/lib/tomcat8/logs/catalina.out`.
 
