@@ -9,13 +9,13 @@ apt-get install build-essential module-assistant autoconf libssl-dev libboost-de
 ## Bitcoin core (release 0.13).
 Bitcoin core is not available as a package so we are going to download sources, build them and create a Linux daemon.
 
-### First step : get the sources.
+### Get the sources.
 ```
 cd /root  
 git clone -b 0.13 https://github.com/bitcoin/bitcoin.git
 ```
 
-### Second step : Compile and install.
+### Compile and install.
 ```
 cd /root/bitcoin  
 ./autogen.sh
@@ -23,19 +23,71 @@ cd /root/bitcoin
 make && make install
 ```
 
-### Third step : Create a system user.
+### Create a system user.
 ```
 useradd -s /usr/sbin/nologin -r -m -d /home/bitcoin bitcoind
 ```
 
-### Fourth step : bitcoind configuration.
-Now, we have to create a configuration file for the bitcoind deamon.
+### Set bitcoind configuration.
+Now, we have to create a configuration file for the bitcoind deamon. Let's start by creating the directory : `mkdir /home/bitcoin/.bitcoin` and after that, create a file named `bitcoin.conf` in that directory.
 
-Let's start by creating the directory : `mkdir /home/bitcoin/.bitcoin` and after that, create a file named `bitcoin.conf` in that directory.
+Blockchain2graph needs to connect to a bitcoind node accepting REST queries and the bitcoind must reply to `getrawtransaction` queries. To do so, your `bitcond.conf` file must contain the line `txindex=1`.
+
+If Blockchain2graph is not on the same server than bitcoind, you have to change your `bitcond.conf` file to allow REST queries from other IP :
+
+```
+rpcuser=bitcoinrpc
+rpcpassword=YOUR_BITCOIND_PASSWORD
+server=1
+rest=1
+rpcallowip=AN_IP_ADRESS_TO_ALLOW
+rpcallowip=ANOTHER_IP_ADRESS_TO_ALLOW
+```
+
+### Setup the linux service.
+You have to create a file named `bitcoind` in `/etc/init.d/`, you can grab our code :
+```
+curl https://gist.githubusercontent.com/straumat/e9de9eeabdbe6fed2399/raw/4a9076d43a833741cb91692c86963157b8/bitcoind > /etc/init.d/bitcoind
+```
+After that, you have to make it executable with the command :
+```
+chmod +x /etc/init.d/bitcoind
+```
+and finally, add it as a system init script :
+```
+update-rc.d bitcoind defaults
+```
+
+### Check if bitcoind is running.
+After starting the daemon, use this command :
+```
+bitcoin-cli -datadir=/home/bitcoin/ -conf=/home/bitcoin/.bitcoin/bitcoin.conf getinfo
+```
+You should get a reply looking this :
+```
+bitcoin-cli getinfo
+{
+ “version” : 110200,
+ “protocolversion” : 70002,
+ “walletversion” : 60000,
+ “balance” : 0.00000000,
+ “blocks” : 1504,
+ “timeoffset” : 0,
+ “connections” : 2,
+ “proxy” : “”,
+ “difficulty” : 1.00000000,
+ “testnet” : false,
+ “keypoololdest” : 1448293929,
+ “keypoolsize” : 101,
+ “paytxfee” : 0.00000000,
+ “relayfee” : 0.00005000,
+ “errors” : “”
+}
+```
 
 ## Java (release 8).
 
-### First step : Add Java 8 PPA.
+### Add Java 8 PPA.
 You need to add webupd8team Java PPA repository in your system by creating a file `/etc/apt/sources.list.d/java-8-debian.list` with the two following commands :  
 ```
 echo "deb http://ppa.launchpad.net/webupd8team/java/ubuntu trusty main" > /etc/apt/sources.list.d/java-8-debian.list  
@@ -47,13 +99,13 @@ Then, you can import GPG key on your system for validate packages before install
 apt-key adv --keyserver keyserver.ubuntu.com --recv-keys EEA14886
 ```
 
-### Second step : install.
+### Install.
 Now use the following command to update apt cache and install Java 8 on your Debian system :
 ```
 apt-get update;apt-get install oracle-java8-installer;apt-get install oracle-java8-set-default
 ```
 
-### Third step : verify Java version.
+### Verify Java version.
 At this stage you have installed oracle Java on your Debian system. Use the following command to verify installed version of Java on your system :  
 ```
 java -version
@@ -66,7 +118,7 @@ Java(TM) SE Runtime Environment (build 1.8.0_111-b14)
 Java HotSpot(TM) 64-Bit Server VM (build 25.111-b14, mixed mode)
 ```
 
-### Fourth step : Make a link.
+### Create a link for defaut release.
 You have to create a link to allow deamon to find the Java sdk :
 ```
 ln -s /usr/lib/jvm/java-8-oracle /usr/lib/jvm/default-java
@@ -74,7 +126,7 @@ ln -s /usr/lib/jvm/java-8-oracle /usr/lib/jvm/default-java
 
 ## Neo4j (release 3.0).
 
-### First step : Add the repository.
+### Add the repository.
 To use the repository add it to the list of sources with the command :
 ```
 wget -O - https://debian.neo4j.org/neotechnology.gpg.key | apt-key add -
@@ -82,16 +134,16 @@ echo 'deb http://debian.neo4j.org/repo stable/' | tee /etc/apt/sources.list.d/ne
 apt-get update
 ```
 
-### Second step : Install.
+### Install.
 To install neo4j juste type :
 ```
 apt-get install neo4j
 ```
 
-### Third step : Check if neo4j is running.
+### Check if neo4j is running.
 On the commande line, just type `neo4j statuts`, you should get a reponse looking like that : `Neo4j is already running (pid 1349).`
 
-### Fourth step : Change database password.
+### Change database password.
 To change the neo4J default password, use the command line :
 ```
 curl -H "Content-Type: application/json" -X POST -d '{"password":"YOUR_NEW_PASSWORD"}' -u neo4j:neo4j http://localhost:7474/user/neo4j/password
@@ -99,13 +151,23 @@ curl -H "Content-Type: application/json" -X POST -d '{"password":"YOUR_NEW_PASSW
 
 ## Tomcat (release 8).
 
-### First step : Install Tomcat.
+### Install Tomcat.
 Luckily, Tomcat is included in the default Debian repositories. To get the basic package, we can update our package source list and then install the main package with the command :
 ```
 apt-get update;apt-get install tomcat8
 ```
 
-### Second step : Check if Tomcat is running.
+### Change tomcat configuration.
+To deal with memory issues, we will change the defalt memory configuration by creating the `setenv.sh` file :
+```
+echo "export CATALINA_OPTS=-server -Xms512m -Xmx1024m -Xss256k -XX:PermSize=128m -XX:MaxPermSize=128m -XX:NewSize=128m -XX:MaxNewSize=256m -XX:-UseConcMarkSweepGC -XX:+UseParNewGC" > /usr/share/tomcat8/bin/setenv.sh
+```
+and restart Tomcat :
+```
+service tomcat8 restart
+```
+
+### Check if Tomcat is running.
 You can check if Tomcat is running, you can type : `service tomcat8 status`
 
 You should get a reply like :
@@ -118,14 +180,15 @@ You should get a reply like :
 
 ## Blockchain2graph.
 
-### First step : Download Blockchain2graph.
+### Download Blockchain2graph.
 You can download Blockchain2graph with the command :
 ```
+cd /root  
 wget -O blockchain2graph.war  https://s3.amazonaws.com/oak-invest/straumat/blockchain2graph/54/54.1/target/blockchain2graph-0.0.1-SNAPSHOT.war
 ```
 FIXME Set the 0.1 release URL.
 
-### Second step : Configure Blockchain2graph.
+### Configure Blockchain2graph.
 Now, we have to update the blockchain2graph configuration file.
 
 We extract it from the war :
@@ -137,60 +200,32 @@ Edit it with your favorite editor :
 ```
 vim WEB-INF/classes/application.properties
 ```
-Here are the configuration parameter you can change :
-* `blockchain2graph.address` : .
-* `blockchain2graph.port` : .
-* `blockchain2graph.date.format` : .
-* `blockchain2graph.batch.enabled` : .
-* `bitcoind.hostname` : .
-* `bitcoind.port` : .
-* `bitcoind.username` : .
-* `bitcoind.password` : .
-* `spring.data.neo4j.uri` : .
 
+Here are the configuration parameters you can change :
+* `blockchain2graph.address` : Your server IP Address (used by the console to connect).
+* `blockchain2graph.port` : Your server port (used by the console to connect).
+* `blockchain2graph.date.format` : Date format used to display date in the application.
+* `blockchain2graph.batch.enabled` : Enable / disable the batch importing data from blockchain.
+* `bitcoind.hostname` : Bitcoind server ip to connect to.
+* `bitcoind.port` : Bitcoind server port to connect to.
+* `bitcoind.username` : Bitcoind username to connect to.
+* `bitcoind.password` : Bitcoind password to connect to.
+* `spring.data.neo4j.uri` : Connection URI to connect to the neo4j database.
 
 Put it back into the blockchain2graph war with the command :
 ```
 jar -uf blockchain2graph.war WEB-INF/classes/application.properties
 ```
 
-### Third step : Deploy blockchain2graph to Tomcat.
+### Deploy blockchain2graph in Tomcat.
 To deploy the war, you just have to copy it to the tomcat webapps directory :
 ```
 mv blockchain2graph.war /var/lib/tomcat8/webapps
 ```
 
-### Fourth step : Check blockchain2graph is running.
-You can now connect to the blockchain2graph console at the address : `http://YOUR_IP:8080/blockchain2graph/`
+### Check if blockchain2graph is running.
+You can now connect to the blockchain2graph console at : `http://YOUR_IP:8080/blockchain2graph/`
 
+If it's not working, you can check the tomcat logs by looking at the file `/var/lib/tomcat8/logs/catalina.out`.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# Bitcoindnode.
-Blockchain2graph needs to connect to a bitcoind node accepting REST queries and it certainly requires some changes to its configuration.
-
-First the bitcoind must reply to `getrawtransaction` queries. To do so, your `bitcond.conf` file must contain the line `txindex=1`. If your server was already running without this parameter, you will have to restart it with the `-reindex` option.
-
-Then, if Blockchain2graph is not on the same server than bitcoind, you have to change your `bitcond.conf` file to allow REST queries from other IP :
-```
-rpcuser=bitcoinrpc
-rpcpassword=YOUR_BITCOIND_PASSWORD
-server=1
-rest=1
-rpcallowip=AN_IP_ADRESS_TO_ALLOW
-rpcallowip=ANOTHER_IP_ADRESS_TO_ALLOW
-```
-
-_note that after any change to `bitcond.conf`, you have to restart your server._
+**You are done ! feel free to contact me.**
