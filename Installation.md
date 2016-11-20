@@ -184,9 +184,8 @@ You should get a reply like :
 You can download Blockchain2graph with the command :
 ```
 cd /root  
-wget -O blockchain2graph.war  https://s3.amazonaws.com/oak-invest/straumat/blockchain2graph/54/54.1/target/blockchain2graph-0.0.1-SNAPSHOT.war
+wget -O blockchain2graph.war  https://github.com/straumat/blockchain2graph/releases/download/version-0.1/blockchain2graph-0.1.war
 ```
-FIXME Set the 0.1 release URL.
 
 ### Configure Blockchain2graph.
 Now, we have to update the blockchain2graph configuration file.
@@ -226,8 +225,7 @@ mv blockchain2graph.war /var/lib/tomcat8/webapps
 ### Check if blockchain2graph is running.
 You can now connect to the blockchain2graph console at : `http://YOUR_IP:8080/blockchain2graph/`.
 
-You should see something like this : 
-[[https://github.com/straumat/blockchain2graph/blob/gh-pages/images/b2g-console-screenshot.png]]
+You should see something like this :  [[https://github.com/straumat/blockchain2graph/blob/gh-pages/images/b2g-console-screenshot.png]]
 
 If it's not working, you can check the tomcat logs by looking at the file `/var/lib/tomcat8/logs/catalina.out`.
 
