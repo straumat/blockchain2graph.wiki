@@ -228,4 +228,10 @@ You can now connect to the blockchain2graph console at : `http://YOUR_IP:8080/bl
 
 If it's not working, you can check the tomcat logs by looking at the file `/var/lib/tomcat8/logs/catalina.out`.
 
+### Create index in neo4J to improve performances.
+To create the required indexes, launch the neo4j console with the command `neo4j-shell` and enter this :
+```
+CREATE INDEX ON :BitcoinAddress(address);
+CREATE INDEX ON :BitcoinTransaction(txId);
+```
 **You are done ! feel free to contact me.**
