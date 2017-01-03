@@ -141,7 +141,7 @@ apt-get install neo4j
 ```
 
 ### Check if neo4j is running.
-On the commande line, just type `neo4j statuts`, you should get a reponse looking like that : `Neo4j is already running (pid 1349).`
+On the commande line, just type `neo4j status`, you should get a reponse looking like that : `Neo4j is already running (pid 1349).`
 
 ### Change database password.
 To change the neo4J default password, use the command line :
@@ -230,7 +230,7 @@ You should see something like this :  [[https://github.com/straumat/blockchain2g
 If it's not working, you can check the tomcat logs by looking at the file `/var/lib/tomcat8/logs/catalina.out`.
 
 ### Create index in neo4J to improve performances.
-To create the required indexes, launch the neo4j console with the command `neo4j-shell` and enter this :
+To create the required indexes, launch the neo4j console with the command `cypher-shell` and enter this :
 ```
 CREATE INDEX ON :BitcoinAddress(address);
 CREATE INDEX ON :BitcoinTransaction(txId);
