@@ -160,7 +160,7 @@ apt-get update;apt-get install tomcat8
 ### Change tomcat configuration.
 To deal with memory issues, we will change the defalt memory configuration by creating the `setenv.sh` file :
 ```
-echo "export CATALINA_OPTS=-server -Xms512m -Xmx1024m -Xss256k -XX:PermSize=128m -XX:MaxPermSize=128m -XX:NewSize=128m -XX:MaxNewSize=256m -XX:-UseConcMarkSweepGC -XX:+UseParNewGC" > /usr/share/tomcat8/bin/setenv.sh
+echo "export CATALINA_OPTS=" -server -Xms1024m -Xmx1024m -XX:PermSize=64M -XX:MaxPermSize=256m -verbosegc -XX:+UseConcMarkSweepGC " "> /usr/share/tomcat8/bin/setenv.sh
 ```
 and restart Tomcat :
 ```
