@@ -45,7 +45,7 @@ rpcallowip=ANOTHER_IP_ADRESS_TO_ALLOW
 ```
 
 ### Setup the linux service.
-You have to create a file named `bitcoind` in `/etc/init.d/`, you can grab our code :
+You have to create a file named `bitcoind` in `/etc/init.d/`, you can grab our [bitcoind service code here](https://gist.github.com/straumat/e9de9eeabdbe6fed2399).
 ```
 curl https://gist.githubusercontent.com/straumat/e9de9eeabdbe6fed2399/raw/4a9076d43a833741cb91692c86963157b8/bitcoind > /etc/init.d/bitcoind
 ```
