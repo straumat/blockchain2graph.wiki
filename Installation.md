@@ -209,7 +209,7 @@ Here are the configuration parameters you can change :
 * `bitcoind.port` : Bitcoind server port to connect to.
 * `bitcoind.username` : Bitcoind username to connect to.
 * `bitcoind.password` : Bitcoind password to connect to.
-* `spring.data.neo4j.uri` : Connection URI to connect to the neo4j database (example : `spring.data.neo4j.uri=bolt://localhost/?user=neo4j,password=b2g123!`).
+* `spring.data.neo4j.uri` : Connection URI to connect to the neo4j database (example : `bolt://neo4j:b2g@localhost`).
 
 Put it back into the blockchain2graph war with the command :
 ```
