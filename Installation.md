@@ -45,10 +45,8 @@ rpcallowip=ANOTHER_IP_ADRESS_TO_ALLOW
 ```
 
 ### Setup the linux service.
-You have to create a file named `bitcoind` in `/etc/init.d/`, you can grab our [bitcoind service code here](https://gist.github.com/straumat/e9de9eeabdbe6fed2399).
-```
-curl https://gist.githubusercontent.com/straumat/e9de9eeabdbe6fed2399/raw/4a9076d43a833741cb91692c86963157b8/bitcoind > /etc/init.d/bitcoind
-```
+You have to create a file named `bitcoind` in `/etc/init.d/`, you can copy our [bitcoind service code here](https://gist.github.com/straumat/e9de9eeabdbe6fed2399).
+
 After that, you have to make it executable with the command :
 ```
 chmod +x /etc/init.d/bitcoind
@@ -59,7 +57,7 @@ update-rc.d bitcoind defaults
 ```
 
 ### Check if bitcoind is running.
-After starting the daemon, use this command :
+After starting the daemon with the command `service bitcoind start`, use this command :
 ```
 bitcoin-cli -datadir=/home/bitcoin/ -conf=/home/bitcoin/.bitcoin/bitcoin.conf getinfo
 ```
