@@ -12,7 +12,7 @@ Bitcoin core is not available as a package so we are going to download sources, 
 ### Get the sources.
 ```
 cd /root  
-git clone -b 0.13 https://github.com/bitcoin/bitcoin.git
+git clone -b v0.13.2 https://github.com/bitcoin/bitcoin.git
 ```
 
 ### Compile and install.
