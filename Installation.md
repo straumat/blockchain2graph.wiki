@@ -156,9 +156,11 @@ apt-get update;apt-get install tomcat8
 ```
 
 ### Change tomcat configuration.
-To deal with memory issues, we will change the defalt memory configuration by creating the `setenv.sh` file :
+To deal with memory issues, we will change the defalt memory configuration by creating the `setenv.sh` file in the `/usr/share/tomcat8/bin/` directory.
+
+THe content should be : 
 ```
-echo "export CATALINA_OPTS=" -server -Xms1024m -Xmx1024m -XX:PermSize=64M -XX:MaxPermSize=256m -verbosegc -XX:+UseConcMarkSweepGC " "> /usr/share/tomcat8/bin/setenv.sh
+export CATALINA_OPTS="-server -Xms1024m -Xmx1024m -XX:PermSize=64M -XX:MaxPermSize=256m -verbosegc -XX:+UseConcMarkSweepGC"
 ```
 and restart Tomcat :
 ```
@@ -207,7 +209,7 @@ Here are the configuration parameters you can change :
 * `bitcoind.port` : Bitcoind server port to connect to.
 * `bitcoind.username` : Bitcoind username to connect to.
 * `bitcoind.password` : Bitcoind password to connect to.
-* `spring.data.neo4j.uri` : Connection URI to connect to the neo4j database.
+* `spring.data.neo4j.uri` : Connection URI to connect to the neo4j database (example : `spring.data.neo4j.uri=bolt://5.196.65.255/?user=neo4j,password=b2g123!`).
 
 Put it back into the blockchain2graph war with the command :
 ```
