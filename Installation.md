@@ -155,6 +155,13 @@ Luckily, Tomcat is included in the default Debian repositories. To get the basic
 apt-get update;apt-get -y install tomcat8
 ```
 
+Then we need to create a directory for neo4j configurations and the know_hosts configuration file with the commands : 
+```
+mkdir /usr/share/tomcat8/.neo4j
+touch /usr/share/tomcat8/.neo4j/known_hosts
+setfacl -R -m u:tomcat8:rwx,d:u:tomcat8:rwx /usr/share/tomcat8/.neo4j/known_hosts
+```
+
 ### Change tomcat configuration.
 To deal with memory issues, we will change the defalt memory configuration by creating the `setenv.sh` file in the `/usr/share/tomcat8/bin/` directory.
 
