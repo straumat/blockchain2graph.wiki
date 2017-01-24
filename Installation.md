@@ -152,7 +152,7 @@ curl -H "Content-Type: application/json" -X POST -d '{"password":"YOUR_NEW_PASSW
 ### Install Tomcat.
 Luckily, Tomcat is included in the default Debian repositories. To get the basic package, we can update our package source list and then install the main package with the command :
 ```
-apt-get update;apt-get install tomcat8
+apt-get update;apt-get -y install tomcat8
 ```
 
 ### Change tomcat configuration.
