@@ -1,13 +1,13 @@
-## Debian server.
-We choosed a [Debian Jessie](https://www.debian.org/releases/jessie/) distribution, you can download it [here](https://www.debian.org/distrib/netinst).
+## Debian server (release 8.7).
+We choosed a [Debian Jessie](https://www.debian.org/releases/jessie/), you can download it [here](https://www.debian.org/distrib/netinst).
 
 We need some packages to be installed in order to make blockchain2graph work, you can install them with this command :
 ```
-apt-get -y install build-essential module-assistant autoconf libssl-dev libboost-dev libboost-chrono-dev libboost-filesystem-dev libboost-program-options-dev libboost-system-dev libboost-test-dev libboost-thread-dev git libtool shtool autogen pkg-config vim libevent-dev wget curl locate;apt-get update;apt-get upgrade
+apt-get -y install build-essential module-assistant autoconf libssl-dev libboost-dev libboost-chrono-dev libboost-filesystem-dev libboost-program-options-dev libboost-system-dev libboost-test-dev libboost-thread-dev git libtool shtool autogen pkg-config vim libevent-dev wget curl locate;apt-get update;apt-get -y upgrade
 ```
 
 ## Bitcoin core (release 0.13.x).
-Bitcoin core is not available as a package so we are going to download sources, build them and create a Linux daemon.
+Bitcoin core is not available as a package so we are going to download sources, build and create a Linux daemon.
 
 ### Get the sources.
 ```
@@ -83,7 +83,7 @@ bitcoin-cli getinfo
 }
 ```
 
-## Java (release 8).
+## Java (release 8.x).
 
 ### Add Java 8 PPA.
 You need to add webupd8team Java PPA repository in your system by creating a file `/etc/apt/sources.list.d/java-8-debian.list` with the two following commands :  
