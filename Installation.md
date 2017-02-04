@@ -191,7 +191,7 @@ You should get a reply like :
 You can download Blockchain2graph with the command :
 ```
 cd /root  
-wget -O blockchain2graph.war  https://github.com/straumat/blockchain2graph/releases/download/version-0.1/blockchain2graph-0.1.war
+wget -O blockchain2graph.war https://github.com/straumat/blockchain2graph/releases/download/version-0.1/blockchain2graph-0.1.war
 ```
 
 ### Configure Blockchain2graph.
@@ -211,7 +211,6 @@ Here are the configuration parameters you can change :
 * `blockchain2graph.address` : Your server IP Address (used by the console to connect).
 * `blockchain2graph.port` : Your server port (used by the console to connect).
 * `blockchain2graph.date.format` : Date format used to display date in the application.
-* `blockchain2graph.batch.enabled` : Enable / disable the batch importing data from blockchain.
 * `bitcoind.hostname` : Bitcoind server ip to connect to.
 * `bitcoind.port` : Bitcoind server port to connect to.
 * `bitcoind.username` : Bitcoind username to connect to.
