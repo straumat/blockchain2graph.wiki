@@ -3,7 +3,7 @@ We choosed a [Debian Jessie](https://www.debian.org/releases/jessie/), you can d
 
 We need some packages to be installed in order to make blockchain2graph work, you can install them with this command :
 ```
-apt-get -y install build-essential module-assistant autoconf libssl-dev libboost-dev libboost-chrono-dev libboost-filesystem-dev libboost-program-options-dev libboost-system-dev libboost-test-dev libboost-thread-dev git libtool shtool autogen pkg-config vim libevent-dev wget curl locate;apt-get update;apt-get -y upgrade
+apt-get -y install build-essential module-assistant autoconf libssl-dev libboost-dev libboost-chrono-dev libboost-filesystem-dev libboost-program-options-dev libboost-system-dev libboost-test-dev libboost-thread-dev git libtool shtool autogen pkg-config vim libevent-dev wget curl locate ntp;apt-get update;apt-get -y upgrade
 ```
 
 ## Bitcoin core (release 0.13.x).
