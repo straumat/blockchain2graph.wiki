@@ -147,6 +147,8 @@ To change the neo4J default password, use the command line :
 curl -H "Content-Type: application/json" -X POST -d '{"password":"YOUR_NEW_PASSWORD"}' -u neo4j:neo4j http://localhost:7474/user/neo4j/password
 ```
 
+_note : Wait a bit before running this command. Neo4j needs some time to start._
+
 ## Tomcat (release 8).
 
 ### Install Tomcat.
