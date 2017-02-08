@@ -1,1 +1,1 @@
-# Data diagram
+# Domain diagram
