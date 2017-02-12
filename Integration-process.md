@@ -11,5 +11,13 @@ The block is saved in the database if it's not already existing.
 ## Iterating through all transactions to save them.
 For each transaction, we retrieve the transaction information by calling [getrawtransaction](https://chainquery.com/bitcoin-api/getrawtransaction/5481ccb8fd867ae90ae33793fff2b6bcd93f8881f1c883035f955c59d4fa8322/1) with the transaction hash as parameter.
 
+### For every vin
+Add the the vin to the transaction inputs.
+if txId is null ==> It's a coinbase transaction.
+if txId is not null ==> Find the vout used for the vin and make a link to this vin.
+In all cases, make a link with the withdrawals of the address.
 
+### For every vout
+Add the the vout to the transaction ouputs.
+Make a link with the deposits of the address.
 
