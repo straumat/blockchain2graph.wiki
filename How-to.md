@@ -14,8 +14,8 @@ rm -rdf /var/lib/neo4j/data/
 
 You can restart the services with the commands : 
 ```
-_service tomcat8 start
-_service neo4j start
+service tomcat8 start
+service neo4j start
 ```
 
 You will have to set again the password with the command : 
