@@ -241,6 +241,6 @@ If it's not working, you can check the tomcat logs by looking at the file `/var/
 To create the required indexes, launch the neo4j console with the command `cypher-shell` and enter this :
 ```
 CREATE INDEX ON :BitcoinAddress(address);
-CREATE INDEX ON :BitcoinTransaction(txId);
+CREATE INDEX ON :BitcoinTransaction(txid);
 ```
 **You are done ! feel free to contact me.**
