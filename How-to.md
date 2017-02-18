@@ -25,3 +25,19 @@ restart tomcat :
 ```
 service tomcat8 start
 ```
+
+## Audit tomcat8 and neo4j memory.
+On your server create, a file named `jstatd.policy` with this content : 
+```
+grant codebase "file:${java.home}/../lib/tools.jar" {
+        permission java.security.AllPermission;
+};
+```
+
+Then run on your server :
+```
+jstatd -J-Djava.security.policy=jstatd.policy
+
+```
+
+On your computer, run `jvisualvm` and connect to your server
