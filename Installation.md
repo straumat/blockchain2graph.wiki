@@ -12,7 +12,7 @@ The next step is now to [download Bitcoin core sources from github](https://gith
 ### Get the sources.
 ```
 cd /root  
-git clone -b v0.14.0rc3 https://github.com/bitcoin/bitcoin.git
+git clone -b v0.13.2 https://github.com/bitcoin/bitcoin.git
 ```
 
 ### Compile and install.
