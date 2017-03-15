@@ -54,7 +54,17 @@ rm blockchain2graph.war;service tomcat8 stop;rm -rdf /var/lib/tomcat8/logs/*;rm 
 rm blockchain2graph.war;service tomcat8 stop;service neo4j stop;rm -rdf /var/lib/tomcat8/logs/*;rm -rdf /var/lib/tomcat8/webapps/*;rm -rdf /var/lib/neo4j/data/;service neo4j start;service tomcat8 start;sleep 30;curl -H "Content-Type: application/json" -X POST -d '{"password":"PASSWORD"}' -u neo4j:neo4j http://localhost:7474/user/neo4j/password;rm blockchain2graph.war;wget -O blockchain2graph.war https://s3.amazonaws.com/oak-invest/straumat/blockchain2graph/119/119.1/target/blockchain2graph-0.2-SNAPSHOT.war;jar -uf blockchain2graph.war WEB-INF/classes/application.properties;cp blockchain2graph.war /var/lib/tomcat8/webapps
 ```
 ## Make a release.
-In the blockchain2graph directory : 
-```
+In the blockchain2graph directory.
 
+### Start the release
+```
+mvn jgitflow:release-start
+```
+### Finalize the release
+```
+mvn jgitflow:release-finish
+```
+### Push all commits and tags
+```
+git push origin development;git push origin master;git push --tags
 ```
