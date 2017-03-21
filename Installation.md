@@ -48,8 +48,10 @@ rpcpassword=YOUR_BITCOIND_PASSWORD
 server=1
 txindex=1
 rest=1
+rpcthreads=8
 rpcallowip=AN_IP_ADRESS_TO_ALLOW
 rpcallowip=ANOTHER_IP_ADRESS_TO_ALLOW
+
 ```
 
 ### Setup the linux service.
@@ -180,7 +182,7 @@ To deal with memory issues, we will change the default memory configuration by e
 
 The content should be : 
 ```
-export CATALINA_OPTS="-server -Xms1024m -Xmx1024m"
+export CATALINA_OPTS="-server -Xms1024m -Xmx1536m"
 ```
 and restart Tomcat :
 ```
