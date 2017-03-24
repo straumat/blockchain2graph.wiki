@@ -1,5 +1,3 @@
-# Building and Running with docker
-
 You can easily launch a standalone version for test purpose with docker-compose script provided.
 3 containers are provided and link together : 
   - Neo4j
