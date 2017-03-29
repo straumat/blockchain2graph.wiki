@@ -206,7 +206,7 @@ You should get a reply looking like this :
 You can download Blockchain2graph with the command :
 ```
 cd /root  
-wget -O blockchain2graph.war https://github.com/straumat/blockchain2graph/releases/download/version-0.2/blockchain2graph-0.2.war
+wget -O blockchain2graph.war https://github.com/straumat/blockchain2graph/releases/download/version-0.4/blockchain2graph.war
 ```
 
 ### Configure Blockchain2graph.
@@ -231,9 +231,8 @@ And change the configuration parameters according to your needs :
 * `bitcoind.username` : Bitcoind username to connect to.
 * `bitcoind.password` : Bitcoind password to connect to.
 * `spring.data.neo4j.uri` : Connection URI to connect to the neo4j database (example : `bolt://neo4j:b2g@localhost`).
-* `spring.data.neo4j.block-import.maximum-duration` : If an import takes more thant this value, the neo4j session is cleared.
-* `spring.cache.cache-names=blockHashs, blocks, rawTransactions` : Cache names.
-* `spring.cache.caffeine.spec=maximumSize=5000,expireAfterAccess=300s` : Maximum size of cache.
+* `spring.cache.cache-names=blockData` : Cache names.
+* `spring.cache.caffeine.spec=maximumSize=11` : Maximum size of cache.
 
 Last step, put it back into the blockchain2graph war with the command :
 ```
