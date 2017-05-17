@@ -177,11 +177,11 @@ setfacl -R -m u:tomcat8:rwx,d:u:tomcat8:rwx /usr/share/tomcat8/.neo4j/known_host
 ```
 
 ### Change tomcat configuration.
-To deal with memory issues, we will change the default memory configuration by editing the `setenv.sh` file in the `/usr/share/tomcat8/bin/` directory.
+To deal with memory issues, we will change the default memory configuration by creating the `setenv.sh` file in the `/usr/share/tomcat8/bin/` directory.
 
 The content should be : 
 ```
-export CATALINA_OPTS="-server -Xms1024m -Xmx1536m"
+export CATALINA_OPTS="-server -Xms1024m -Xmx1024m"
 ```
 and restart Tomcat :
 ```
