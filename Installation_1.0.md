@@ -147,7 +147,7 @@ apt-get update
 ### Install.
 Install neo4j with this command :
 ```
-apt-get -y install neo4j
+apt-get install neo4j=3.1.4
 ```
 
 ### Check if neo4j is running.
