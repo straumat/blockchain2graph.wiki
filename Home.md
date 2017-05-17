@@ -1,4 +1,4 @@
-* Installation instructions : How to install on a Linux server (Debian) [0.4](https://github.com/straumat/blockchain2graph/wiki/Installation_0.4) / [1.0](https://github.com/straumat/blockchain2graph/wiki/Installation_1.0).
+* Installation instructions : How to install blockchain2graph on a Linux server (Debian) [0.4](https://github.com/straumat/blockchain2graph/wiki/Installation_0.4) / [1.0](https://github.com/straumat/blockchain2graph/wiki/Installation_1.0).
 * [Data structure](https://github.com/straumat/blockchain2graph/wiki/Domain-diagram) : Data structure & tests description.
 
 
