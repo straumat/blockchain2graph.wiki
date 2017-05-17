@@ -48,7 +48,6 @@ rpcpassword=YOUR_BITCOIND_PASSWORD
 server=1
 txindex=1
 rest=1
-rpcthreads=8
 rpcallowip=AN_IP_ADRESS_TO_ALLOW
 rpcallowip=ANOTHER_IP_ADRESS_TO_ALLOW
 
