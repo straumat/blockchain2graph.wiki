@@ -260,4 +260,4 @@ CREATE CONSTRAINT ON (n:BitcoinTransaction) ASSERT n.txid IS UNIQUE;
 CREATE CONSTRAINT ON (n:BitcoinAddress) ASSERT n.address IS UNIQUE;
 ```
 
-You can check if indexes were well created with the command `curl http://localhost:7474/db/data/schema/index/ -u neo4j:b2g135!`
+You can check if indexes were well created with the command `curl http://localhost:7474/db/data/schema/index/ -u neo4j:PASSWORD`
