@@ -248,3 +248,14 @@ You can now connect to the blockchain2graph console at : `http://YOUR_IP:YOUR_PO
 You should see something like this :  [[https://github.com/straumat/blockchain2graph/blob/gh-pages/images/b2g-console-screenshot.png]]
 
 If it's not working, check the tomcat logs by looking at the file `/var/lib/tomcat8/logs/catalina.out`.
+
+### Index creation.
+To improve performances, connect to neo4j with the command `cypher-shell`.
+
+Then turn the following commands : 
+```
+CREATE CONSTRAINT ON (n:BitcoinBlock) ASSERT n.height IS UNIQUE;
+CREATE CONSTRAINT ON (n:BitcoinBlock) ASSERT n.hash IS UNIQUE;
+CREATE CONSTRAINT ON (n:BitcoinTransaction) ASSERT n.txid IS UNIQUE;
+CREATE CONSTRAINT ON (n:BitcoinAddress) ASSERT n.address IS UNIQUE;
+```
