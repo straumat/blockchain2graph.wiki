@@ -152,6 +152,8 @@ Install neo4j with this command :
 apt-get install neo4j=3.1.4
 ```
 
+If you want to change the location of the database on the filesystem, edit the file `/etc/neo4j/neo4j.conf` and change the value of the parameter `dbms.directories.data`.
+
 ### Check if neo4j is running.
 In the console, type `neo4j status`, you should get a reponse looking like this : `Neo4j is already running (pid 1349).`
 
@@ -207,7 +209,7 @@ You should get a reply looking like this :
 You can download Blockchain2graph with the command :
 ```
 cd /root  
-wget -O blockchain2graph.war https://github.com/straumat/blockchain2graph/releases/download/version-1.0/blockchain2graph.war
+wget -O blockchain2graph.war https://github.com/straumat/blockchain2graph/releases/download/version-1.1/blockchain2graph.war
 ```
 
 ### Configure Blockchain2graph.
@@ -233,7 +235,7 @@ And change the configuration parameters according to your needs :
 * `bitcoind.password` : Bitcoind password to connect to.
 * `spring.data.neo4j.uri` : Connection URI to connect to the neo4j database (example : `bolt://neo4j:b2g@localhost`).
 
-Last step, put it back into the blockchain2graph war with the command :
+Last step, put this file back into the blockchain2graph war with the command :
 ```
 jar -uf blockchain2graph.war WEB-INF/classes/application.properties
 ```
@@ -249,4 +251,4 @@ You can now connect to the blockchain2graph console at : `http://YOUR_IP:YOUR_PO
 
 You should see something like this :  [[https://github.com/straumat/blockchain2graph/blob/gh-pages/images/b2g-console-screenshot.png]]
 
-If it's not working, check the tomcat logs by looking at the file `/var/lib/tomcat8/logs/catalina.out`.
+If it's not working, check the tomcat logs with the command `tail -f /var/lib/tomcat8/logs/catalina.out`.
