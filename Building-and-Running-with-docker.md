@@ -14,7 +14,7 @@ Then you can build Blockchain2graph with maven :
 
 And launch all 3 apps :
 
-` docker-compose up -d`
+` sudo docker-compose up -d`
 
 _The first time you launch Neo4j,_ you need to change default password by connecting to http://localhost:7474/ 
 and log as neo4j / neo4j. You can set new password to neo4j123 to match docker-compose environment variable and restart app :
