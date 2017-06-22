@@ -10,7 +10,7 @@ You need to first install Docker and Docker Compose with official documentation 
   
 Then you can build Blockchain2graph with maven : 
 
-` mvn install docker:build`
+` sudo mvn install docker:build`
 
 And launch all 3 apps :
 
