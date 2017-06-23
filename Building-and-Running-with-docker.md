@@ -1,3 +1,5 @@
+_Before using Docker you have to install it on your system with those documentations : [Docker Installation](https://docs.docker.com/engine/installation/) & [Docker Compose Installation](https://docs.docker.com/compose/install/). _
+
 You can easily launch a standalone version for test purpose with docker-compose script provided.
 3 containers are provided and link together : 
   - Neo4j
@@ -5,8 +7,8 @@ You can easily launch a standalone version for test purpose with docker-compose 
   - Blockchain2graph app
   
 You need to first install Docker and Docker Compose with official documentation : 
-  - [Docker Installation](https://docs.docker.com/engine/installation/)
-  - [Docker Compose Installation](https://docs.docker.com/compose/install/)
+  - 
+  - 
   
 Then you can build Blockchain2graph with maven : 
 
