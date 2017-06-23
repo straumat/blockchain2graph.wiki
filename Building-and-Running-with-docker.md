@@ -6,6 +6,6 @@ First step is to build the application and the images with the command : ` mvn i
 
 Then you can start the three images with the command : ` sudo docker-compose up -d`
 
-Now you can see blockchain2graph console at [http://localhost:8080/blockchain2graph/](http://localhost:8080/blockchain2graph/) and the neo4j console at [http://localhost:7474](http://localhost:7474)
+Now you can see blockchain2graph console at [http://localhost:8080/blockchain2graph/](http://localhost:8080/blockchain2graph/) and the neo4j console at [http://localhost:7474/browser/](http://localhost:7474/browser/)
 
 note : if you need to view logs, just type : `sudo docker-compose logs -f`
