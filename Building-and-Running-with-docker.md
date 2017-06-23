@@ -1,32 +1,11 @@
 _Before using Docker you have to install it on your system with those documentations : [Docker Installation](https://docs.docker.com/engine/installation/) & [Docker Compose Installation](https://docs.docker.com/compose/install/)._
 
-You can easily launch a standalone version for test purpose with docker-compose script provided.
-3 containers are provided and link together : 
-  - Neo4j
-  - Bitcoind
-  - Blockchain2graph app
-  
-You need to first install Docker and Docker Compose with official documentation : 
-  - 
-  - 
-  
-Then you can build Blockchain2graph with maven : 
+With docker you can easily launch a full platform including _bitcoind_, _neo4j_ and a _tomcat_ including _blockchain2graph.war_.
 
-` sudo mvn install docker:build`
+First step is to build the application and the images with the command : ` mvn install docker:build`
 
-And launch all 3 apps :
+Then you can start the three images with the command : ` sudo docker-compose up -d`
 
-` sudo docker-compose up -d`
+Now you can see blockchain2graph console at [http://localhost:8080/blockchain2graph/](http://localhost:8080/blockchain2graph/) and the neo4j console at [http://localhost:7474](http://localhost:7474)
 
-_The first time you launch Neo4j,_ you need to change default password by connecting to http://localhost:7474/ 
-and log as neo4j / neo4j. You can set new password to neo4j123 to match docker-compose environment variable and restart app :
-
-` docker-compose restart app`
-
-Blockchain2graph is now available at `http://localhost:8080/`
-
-If you want to view realtime logs :
-
-` docker-compose logs -f`
-
-Note : Bitcoin and Neo4j data are store in data folder.
+note : if you need to view logs, just type : `sudo docker-compose logs -f`
