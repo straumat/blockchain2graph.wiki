@@ -1,4 +1,4 @@
-_Before using Docker you have to install it on your system with those documentations : [Docker Installation](https://docs.docker.com/engine/installation/) & [Docker Compose Installation](https://docs.docker.com/compose/install/). _
+_Before using Docker you have to install it on your system with those documentations : [Docker Installation](https://docs.docker.com/engine/installation/) & [Docker Compose Installation](https://docs.docker.com/compose/install/)._
 
 You can easily launch a standalone version for test purpose with docker-compose script provided.
 3 containers are provided and link together : 
