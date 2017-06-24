@@ -4,6 +4,6 @@ With docker you can easily launch a full platform with _bitcoind_, _neo4j_ and a
 
 After building the application with `mvn install`, go to the blockchain2graph source directory and type : ` docker-compose up -d`.
 
-After launch, you can see blockchain2graph console at [http://localhost:8080/blockchain2graph/](http://localhost:8080/blockchain2graph/) and the neo4j console at [http://localhost:7474/browser/](http://localhost:7474/browser/)
+After launch is being completed, you can see blockchain2graph console at [http://localhost:8080/blockchain2graph/](http://localhost:8080/blockchain2graph/) and the neo4j console at [http://localhost:7474/browser/](http://localhost:7474/browser/)
 
 _note : if you need to view logs, just type : `sudo docker-compose logs -f`_.
