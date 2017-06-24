@@ -1,4 +1,4 @@
-_Before using Docker you have to install it on your system with those documentations : [Docker Installation](https://docs.docker.com/engine/installation/) & [Docker Compose Installation](https://docs.docker.com/compose/install/). To avoid having to sudo every command, please do sudo gpasswd -a $USER docker_ 
+_Before using Docker you have to install it on your system with those documentations : [Docker Installation](https://docs.docker.com/engine/installation/) & [Docker Compose Installation](https://docs.docker.com/compose/install/). To avoid having to sudo every command, please do `sudo gpasswd -a $USER docker`._
 
 With docker you can easily launch a full platform including _bitcoind_, _neo4j_ and a _tomcat_ including _blockchain2graph.war_.
 
