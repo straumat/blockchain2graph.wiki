@@ -4,7 +4,7 @@ With docker you can easily launch a full platform including _bitcoind_, _neo4j_ 
 
 First step is to build the application and the images with the command : ` mvn install docker:build`
 
-Then you can start the three images with the command : ` sudo docker-compose up -d`
+Then you can start the three images with the command : ` docker-compose up -d`
 
 Now you can see blockchain2graph console at [http://localhost:8080/blockchain2graph/](http://localhost:8080/blockchain2graph/) and the neo4j console at [http://localhost:7474/browser/](http://localhost:7474/browser/)
 
