@@ -149,7 +149,7 @@ apt-get update
 ### Install.
 Install neo4j with this command :
 ```
-apt-get install neo4j=3.1.4
+apt-get install neo4j=3.1.5
 ```
 
 If you want to change the location of the database on the filesystem, edit the file `/etc/neo4j/neo4j.conf` and change the value of the parameter `dbms.directories.data`.
