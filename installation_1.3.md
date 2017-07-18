@@ -207,7 +207,7 @@ You should get a reply looking like this :
 ### Download Blockchain2graph.
 You can download Blockchain2graph with the command :
 ```
-cd /root  
+cd /root
 wget -O blockchain2graph.war https://github.com/straumat/blockchain2graph/releases/download/version-1.2/blockchain2graph.war
 ```
 
