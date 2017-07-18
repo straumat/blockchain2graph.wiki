@@ -142,14 +142,13 @@ To install Neo4j in a proper way, you have to add it the repository the list of 
 
 ```
 wget -O - https://debian.neo4j.org/neotechnology.gpg.key | apt-key add -
-echo 'deb http://debian.neo4j.org/repo stable/' | tee /etc/apt/sources.list.d/neo4j.list
-apt-get update
+echo "deb http://debian.neo4j.org/repo stable/" | tee /etc/apt/sources.list.d/neo4j.list
 ```
 
 ### Install.
 Install neo4j with this command :
 ```
-apt-get install neo4j=3.1.5
+apt-get update;apt-get -y install neo4j=3.1.5
 ```
 
 If you want to change the location of the database on the filesystem, edit the file `/etc/neo4j/neo4j.conf` and change the value of the parameter `dbms.directories.data`.
