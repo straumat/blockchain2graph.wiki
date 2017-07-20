@@ -184,7 +184,7 @@ To deal with memory and thread issues, we will set a new configuration in the `s
 
 The content should be : 
 ```
-export CATALINA_OPTS="-server -Xms2048m -Xmx2048m -Djava.util.concurrent.ForkJoinPool.common.parallelism=80"
+export CATALINA_OPTS="-server -Xms4096m -Xmx4096m -Djava.util.concurrent.ForkJoinPool.common.parallelism=80"
 ```
 and restart Tomcat :
 ```
