@@ -51,7 +51,6 @@ txindex=1
 rest=1
 rpcallowip=AN_IP_ADRESS_TO_ALLOW
 rpcallowip=ANOTHER_IP_ADRESS_TO_ALLOW
-
 ```
 
 To improve performances, you can set a higher number of threads who will deal with the rpc request by adding a parameter `rpcthreads=16`. 
