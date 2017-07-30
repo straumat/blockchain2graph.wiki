@@ -37,7 +37,6 @@ You can do it with the commands :
 ```
 mkdir /home/bitcoin/.bitcoin
 touch /home/bitcoin/.bitcoin/bitcoin.conf
-
 ```
 
 Blockchain2graph needs to connect to a bitcoind node accepting REST queries and replying to `getrawtransaction` queries. 
