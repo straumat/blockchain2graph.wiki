@@ -1,4 +1,4 @@
-_This installation was tested on this configuration : 8 vCores * 3,1 GHz / 30 GO Ram._
+_This installation was tested on this configuration : 8 vCores * 3,1 GHz / 30 GO Ram. The bitcoind is running on another server_
 
 ## Debian server (release 8.7).
 The operation system we choosed is [Debian Jessie](https://www.debian.org/releases/jessie/), you can download it [here](https://www.debian.org/distrib/netinst).
