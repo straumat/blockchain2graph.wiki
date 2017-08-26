@@ -148,7 +148,7 @@ echo "deb http://debian.neo4j.org/repo stable/" | tee /etc/apt/sources.list.d/ne
 ### Install.
 Install neo4j with this command :
 ```
-apt-get update;apt-get -y install neo4j=3.1.6;apt-mark hold neo4j
+apt-get update;apt-get -y install neo4j=3.2.3;apt-mark hold neo4j
 ```
 
 note : If you want to change the location of the database on the filesystem, edit the file `/etc/neo4j/neo4j.conf` and change the value of the parameter `dbms.directories.data`.
@@ -184,7 +184,7 @@ To deal with memory and thread issues, we will set a new configuration in the `s
 
 The content should be : 
 ```
-export CATALINA_OPTS="-server -Xms4096m -Xmx4096m -Djava.util.concurrent.ForkJoinPool.common.parallelism=80 -Dsun.net.client.defaultConnectTimeout=60000 -Dsun.net.client.defaultReadTimeout=60000"
+export CATALINA_OPTS="-server -Xms4096m -Xmx4096m -Djava.util.concurrent.ForkJoinPool.common.parallelism=200 -Dsun.net.client.defaultConnectTimeout=60000 -Dsun.net.client.defaultReadTimeout=60000"
 ```
 and restart Tomcat :
 ```
