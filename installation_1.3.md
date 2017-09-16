@@ -1,4 +1,4 @@
-_This installation was tested on this configuration : 8 vCores * 3,1 GHz / 30 GO Ram. The bitcoind is running on another server_
+_This installation was tested on this configuration : 8 vCores * 3,1 GHz / 30 GO Ram. The bitcoind is running on another server._
 
 ## Debian server (release 8.7).
 The operation system we choosed is [Debian Jessie](https://www.debian.org/releases/jessie/), you can download it [here](https://www.debian.org/distrib/netinst).
@@ -184,7 +184,7 @@ To deal with memory and thread issues, we will set a new configuration in the `s
 
 The content should be : 
 ```
-export CATALINA_OPTS="-server -Xms4096m -Xmx4096m -Djava.util.concurrent.ForkJoinPool.common.parallelism=200 -Dsun.net.client.defaultConnectTimeout=60000 -Dsun.net.client.defaultReadTimeout=60000"
+export CATALINA_OPTS="-server -Xms4096m -Xmx4096m -Djava.util.concurrent.ForkJoinPool.common.parallelism=100 -Dsun.net.client.defaultConnectTimeout=60000 -Dsun.net.client.defaultReadTimeout=60000"
 ```
 and restart Tomcat :
 ```
