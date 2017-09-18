@@ -148,7 +148,7 @@ echo "deb http://debian.neo4j.org/repo stable/" | tee /etc/apt/sources.list.d/ne
 ### Install.
 Install neo4j with this command :
 ```
-apt-get update;apt-get -y install neo4j=3.2.3;apt-mark hold neo4j
+apt-get update;apt-get -y install neo4j=3.2.4;apt-mark hold neo4j
 ```
 
 note : If you want to change the location of the database on the filesystem, edit the file `/etc/neo4j/neo4j.conf` and change the value of the parameter `dbms.directories.data`.
@@ -208,7 +208,7 @@ You should get a reply looking like this :
 You can download Blockchain2graph with the command :
 ```
 cd /root
-wget -O blockchain2graph.war https://github.com/straumat/blockchain2graph/releases/download/version-1.3/blockchain2graph.war
+wget -O blockchain2graph.war https://github.com/straumat/blockchain2graph/releases/download/version-1.4/blockchain2graph.war
 ```
 
 ### Configure Blockchain2graph.
