@@ -253,7 +253,7 @@ You should see something like this :  [[https://github.com/straumat/blockchain2g
 If it's not working, check the tomcat logs with the command `tail -f /var/lib/tomcat8/logs/catalina.out`.
 
 ## Create indexes.
-To improve the speed of the process, you can create indexes :+1: 
+To improve the speed of the process, you can create indexes :
 ```
 cypher-shell -u neo4j -p NEO4J_PASSWORD 'CREATE CONSTRAINT ON (n:BitcoinAddress) ASSERT n.address IS UNIQUE;'
 cypher-shell -u neo4j -p NEO4J_PASSWORD 'CREATE CONSTRAINT ON (n:BitcoinBlock) ASSERT n.hash IS UNIQUE;'
