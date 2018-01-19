@@ -124,9 +124,9 @@ java -version
 
 You should see something like that appears :
 ```
-java version "1.8.0_121"
-Java(TM) SE Runtime Environment (build 1.8.0_121-b13)
-Java HotSpot(TM) 64-Bit Server VM (build 25.121-b13, mixed mode)
+java version "1.8.0_151"
+Java(TM) SE Runtime Environment (build 1.8.0_151-b12)
+Java HotSpot(TM) 64-Bit Server VM (build 25.151-b12, mixed mode)
 ```
 
 ### Create a link for defaut release.
@@ -135,7 +135,7 @@ The last step for your Java setup is to create a link to allow Tomcat8 and Neo4j
 ln -s /usr/lib/jvm/java-8-oracle /usr/lib/jvm/default-java
 ```
 
-## Neo4j (release 3.1.x).
+## Neo4j (release 3.3.x).
 
 ### Add the repository.
 To install Neo4j in a proper way, you have to add it the repository the list of sources with the following commands :
@@ -148,7 +148,7 @@ echo "deb http://debian.neo4j.org/repo stable/" | tee /etc/apt/sources.list.d/ne
 ### Install.
 Install neo4j with this command :
 ```
-apt-get update;apt-get -y install neo4j=3.2.5;apt-mark hold neo4j
+apt-get update;apt-get -y install neo4j=3.3.1;apt-mark hold neo4j
 ```
 
 note : If you want to change the location of the database on the filesystem, edit the file `/etc/neo4j/neo4j.conf` and change the value of the parameter `dbms.directories.data`.
@@ -184,7 +184,7 @@ To deal with memory and thread issues, we will set a new configuration in the `s
 
 The content should be : 
 ```
-export CATALINA_OPTS="-server -Xms4096m -Xmx4096m -Djava.util.concurrent.ForkJoinPool.common.parallelism=100 -Dsun.net.client.defaultConnectTimeout=60000 -Dsun.net.client.defaultReadTimeout=60000"
+export CATALINA_OPTS="-server -Xms6000m -Xmx6000m -Dsun.net.client.defaultConnectTimeout=60000 -Dsun.net.client.defaultReadTimeout=60000"
 ```
 and restart Tomcat :
 ```
@@ -208,7 +208,7 @@ You should get a reply looking like this :
 You can download Blockchain2graph with the command :
 ```
 cd /root
-wget -O blockchain2graph.war https://github.com/straumat/blockchain2graph/releases/download/version-1.4/blockchain2graph.war
+wget -O blockchain2graph.war https://github.com/straumat/blockchain2graph/releases/download/version-1.5/blockchain2graph.war
 ```
 
 ### Configure Blockchain2graph.
@@ -251,3 +251,13 @@ You can now connect to the blockchain2graph console at : `http://YOUR_IP:YOUR_PO
 You should see something like this :  [[https://github.com/straumat/blockchain2graph/blob/gh-pages/images/b2g-console-screenshot.png]]
 
 If it's not working, check the tomcat logs with the command `tail -f /var/lib/tomcat8/logs/catalina.out`.
+
+## Create indexes.
+To improve the speed of the process, you can create indexes :+1: 
+```
+cypher-shell -u neo4j -p NEO4J_PASSWORD 'CREATE CONSTRAINT ON (n:BitcoinAddress) ASSERT n.address IS UNIQUE;'
+cypher-shell -u neo4j -p NEO4J_PASSWORD 'CREATE CONSTRAINT ON (n:BitcoinBlock) ASSERT n.hash IS UNIQUE;'
+cypher-shell -u neo4j -p NEO4J_PASSWORD 'CREATE CONSTRAINT ON (n:BitcoinTransaction) ASSERT n.txid IS UNIQUE;  '
+cypher-shell -u neo4j -p NEO4J_PASSWORD 'CREATE INDEX ON :BitcoinBlock(height);'
+cypher-shell -u neo4j -p NEO4J_PASSWORD 'CREATE INDEX ON :BitcoinTransactionOutput(txid, n);'
+```
