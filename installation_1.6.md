@@ -68,29 +68,59 @@ update-rc.d bitcoind defaults
 ```
 
 ### Check if bitcoind is running.
-After starting the daemon with the command `service bitcoind start`, use this command :
+After restarting the server, use this command :
 ```
-bitcoin-cli -datadir=/home/bitcoin/ -conf=/home/bitcoin/.bitcoin/bitcoin.conf getinfo
+bitcoin-cli -datadir=/home/bitcoin/ -conf=/home/bitcoin/.bitcoin/bitcoin.conf getblockchaininfo
 ```
 You should get a reply looking this :
 ```
-bitcoin-cli getinfo
 {
- “version” : 110200,
- “protocolversion” : 70002,
- “walletversion” : 60000,
- “balance” : 0.00000000,
- “blocks” : 1504,
- “timeoffset” : 0,
- “connections” : 2,
- “proxy” : “”,
- “difficulty” : 1.00000000,
- “testnet” : false,
- “keypoololdest” : 1448293929,
- “keypoolsize” : 101,
- “paytxfee” : 0.00000000,
- “relayfee” : 0.00005000,
- “errors” : “”
+  "chain": "main",
+  "blocks": 8859,
+  "headers": 506482,
+  "bestblockhash": "000000001ba3e0220bbdd8e7e5ad80e28db57c2ccd798346aac2a0114c8207cb",
+  "difficulty": 1,
+  "mediantime": 1238140259,
+  "verificationprogress": 3.071215408814337e-05,
+  "chainwork": "0000000000000000000000000000000000000000000000000000229c229c229c",
+  "pruned": false,
+  "softforks": [
+    {
+      "id": "bip34",
+      "version": 2,
+      "reject": {
+        "status": false
+      }
+    }, 
+    {
+      "id": "bip66",
+      "version": 3,
+      "reject": {
+        "status": false
+      }
+    }, 
+    {
+      "id": "bip65",
+      "version": 4,
+      "reject": {
+        "status": false
+      }
+    }
+  ],
+  "bip9_softforks": {
+    "csv": {
+      "status": "defined",
+      "startTime": 1462060800,
+      "timeout": 1493596800,
+      "since": 0
+    },
+    "segwit": {
+      "status": "defined",
+      "startTime": 1479168000,
+      "timeout": 1510704000,
+      "since": 0
+    }
+  }
 }
 ```
 
