@@ -127,23 +127,21 @@ You should get a reply looking this :
 ## Java (release 8.x).
 
 ### Add Java 8 PPA.
-To install Java in a proper way, you have to add the `webupd8team Java PPA` repository to your Debian by creating a file `/etc/apt/sources.list.d/java-8-debian.list`.
-
-You can do it with these two commands :  
+To install Java in a proper way, you have to add the `webupd8team Java PPA` repository with the command : 
 ```
-echo "deb http://ppa.launchpad.net/webupd8team/java/ubuntu trusty main" > /etc/apt/sources.list.d/java-8-debian.list  
-echo "deb-src http://ppa.launchpad.net/webupd8team/java/ubuntu trusty main" >> /etc/apt/sources.list.d/java-8-debian.list  
+add-apt-repository "deb http://ppa.launchpad.net/webupd8team/java/ubuntu yakkety main"
+
 ```
 
 Then, you have to import GPG key to validate packages before installing them :   
 ```
-apt-key adv --keyserver keyserver.ubuntu.com --recv-keys EEA14886
+apt-key adv --keyserver keyserver.ubuntu.com --recv-keys C2518248EEA14886
 ```
 
 ### Install.
 Now use the following command to install Java 8 on your Debian :
 ```
-apt-get update;apt-get -y install oracle-java8-installer;apt-get -y install oracle-java8-set-default
+apt-get update;apt-get -y install  oracle-java8-installer;apt-get -y install oracle-java8-set-default
 ```
 
 ### Check Java version.
