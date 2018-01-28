@@ -5,7 +5,7 @@ The operation system we choosed is [Debian Stretch](https://www.debian.org/relea
 
 Some packages needed to be installed in order to make blockchain2graph work can be installed with this command :
 ```
-apt-get -y install automake build-essential module-assistant autoconf libssl-dev libboost-dev libboost-chrono-dev libboost-filesystem-dev libboost-program-options-dev libboost-system-dev libboost-test-dev libboost-thread-dev git libtool shtool autogen pkg-config vim libevent-dev wget curl locate ntp htop;apt-get update;apt-get -y upgrade
+apt-get -y install automake build-essential module-assistant autoconf libssl-dev libboost-dev libboost-chrono-dev libboost-filesystem-dev libboost-program-options-dev libboost-system-dev libboost-test-dev libboost-thread-dev git libtool shtool autogen pkg-config vim libevent-dev wget curl locate ntp htop software-properties-common dirmngr;apt-get update;apt-get -y upgrade
 ```
 
 ## Bitcoin core (release 0.15.x).
