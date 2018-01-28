@@ -182,7 +182,13 @@ apt-get update;apt-get -y install neo4j=3.3.2;apt-mark hold neo4j
 note : If you want to change the location of the database on the filesystem, edit the file `/etc/neo4j/neo4j.conf` and change the value of the parameter `dbms.directories.data`.
 
 ### Check if neo4j is running.
-In the console, type `neo4j status`, you should get a reponse looking like this : `Neo4j is already running (pid 1349).`
+In the console, type `service neo4j status`, you should get a reponse looking like this : 
+```
+● neo4j.service - Neo4j Graph Database
+   Loaded: loaded (/lib/systemd/system/neo4j.service; disabled; vendor preset: enabled)
+   Active: active (running) since Sun 2018-01-28 20:42:21 UTC; 3min 58s ago
+ Main PID: 2397 (java)
+```
 
 ### Change database password.
 To change the neo4J default password, use the command line :
