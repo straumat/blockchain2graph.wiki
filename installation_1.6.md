@@ -1,5 +1,3 @@
-_This installation was tested on this configuration : 8 vCores * 3,1 GHz / 30 GO Ram._
-
 ## Debian server (release 9.3).
 The operation system we choosed is [Debian Stretch](https://www.debian.org/releases/stretch/), you can download it [here](https://www.debian.org/distrib/netinst).
 
