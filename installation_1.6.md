@@ -54,7 +54,11 @@ rpcallowip=ANOTHER_IP_ADRESS_TO_ALLOW
 To improve performances, you can set a higher number of threads who will deal with the rpc request by adding a parameter `rpcthreads=16`. 
 
 ### Setup the linux service.
-Now, you have to create a file named `bitcoind` in `/etc/init.d/`. You can copy our [bitcoind service code here](https://gist.github.com/straumat/e9de9eeabdbe6fed2399).
+Now, you have to create a file named `bitcoind` in `/etc/init.d/` with the command : 
+```
+touch /etc/init.d/bitcoind
+```
+Edit this file to create your daemon or copy our [bitcoind service code here](https://gist.github.com/straumat/e9de9eeabdbe6fed2399).
 
 After that, you have to make it executable with the command :
 ```
