@@ -26,7 +26,7 @@ restart tomcat :
 service tomcat8 start
 ```
 
-## Backup de la base
+## Database backup
 ```
 sudo neo4j-admin dump --database=graph.db --to=/mnt/disk/backup/2016-11-03.dump
 ```
