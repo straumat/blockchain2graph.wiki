@@ -1,9 +1,9 @@
-## Debian server (release 9.3).
-The operation system we choosed is [Debian Stretch](https://www.debian.org/releases/stretch/), you can download it [here](https://www.debian.org/distrib/netinst).
+## Debian server (release 8.7).
+The operation system we choosed is [Debian Jessie](https://www.debian.org/releases/jessie/), you can download it [here](https://www.debian.org/distrib/netinst).
 
-Some packages needed to be installed in order to make blockchain2graph work can be installed with this command :
+Some packages need to be installed in order to make blockchain2graph work. You can install them all with this command :
 ```
-apt-get -y install automake build-essential module-assistant autoconf libssl-dev libboost-dev libboost-chrono-dev libboost-filesystem-dev libboost-program-options-dev libboost-system-dev libboost-test-dev libboost-thread-dev git libtool shtool autogen pkg-config vim libevent-dev wget curl locate ntp htop software-properties-common dirmngr acl;apt-get update;apt-get -y upgrade
+apt-get -y install build-essential module-assistant autoconf libssl-dev libboost-dev libboost-chrono-dev libboost-filesystem-dev libboost-program-options-dev libboost-system-dev libboost-test-dev libboost-thread-dev git libtool shtool autogen pkg-config vim libevent-dev wget curl locate ntp htop;apt-get update;apt-get -y upgrade
 ```
 
 ## Bitcoin core (release 0.15.x).
