@@ -248,9 +248,7 @@ mv blockchain2graph.war /var/lib/tomcat8/webapps
 ### Check if blockchain2graph is running.
 You can now connect to the blockchain2graph console at : `http://YOUR_IP:YOUR_PORT/blockchain2graph/`.
 
-You should see something like this :  [[https://github.com/straumat/blockchain2graph/blob/gh-pages/images/b2g-console-screenshot.png]]
-
-If it's not working, check the tomcat logs with the command `tail -f /var/lib/tomcat8/logs/catalina.out`.
+If it's not working, check the tomcat logs by looking at the file `/var/lib/tomcat8/logs/catalina.out`.
 
 ## Create indexes.
 To improve the speed of the process, you can create indexes :
