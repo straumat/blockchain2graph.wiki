@@ -4,7 +4,7 @@ This is the script used to benchmark blockchain2graph :
 #!/bin/bash
 
 echo `date`
-echo Démarrage
+echo Starting
 echo `bitcoin-cli -datadir=/home/bitcoin/ -conf=/home/bitcoin/.bitcoin/bitcoin.conf getblockcount 2>&1` / `wget -O - http://blockchain.info/q/getblockcount 2>/dev/null`
 
 # 386
