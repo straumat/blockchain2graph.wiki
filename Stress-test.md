@@ -3,6 +3,10 @@ This is the script used to benchmark blockchain2graph :
 ```
 #!/bin/bash
 
+echo `date`
+echo Démarrage
+echo `bitcoin-cli -datadir=/home/bitcoin/ -conf=/home/bitcoin/.bitcoin/bitcoin.conf getblockcount 2>&1` / `wget -O - http://blockchain.info/q/getblockcount 2>/dev/null`
+
 # 386
 rm blockchain2graph.war;service tomcat8 stop;service neo4j stop;rm -rdf /var/lib/tomcat8/logs/*;rm -rdf /var/lib/tomcat8/webapps/*;rm -rdf /var/lib/neo4j/data/;service neo4j start;service tomcat8 start;sleep 60;curl -H "Content-Type: application/json" -X POST -d '{"password":"NEO4J_PASSWORD"}' -u neo4j:neo4j http://localhost:7474/user/neo4j/password;rm blockchain2graph.war;wget -nv -O blockchain2graph.war https://s3.amazonaws.com/oak-invest/straumat/blockchain2graph/386/386.1/target/blockchain2graph.war;jar -uf blockchain2graph.war WEB-INF/classes/application.properties;cp blockchain2graph.war /var/lib/tomcat8/webapps
 sleep 1m
