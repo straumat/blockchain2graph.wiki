@@ -180,8 +180,13 @@ Install neo4j with this command :
 ```
 apt-get update;apt-get -y install neo4j=3.3.2;apt-mark hold neo4j
 ```
-
-note : If you want to change the location of the database on the filesystem, edit the file `/etc/neo4j/neo4j.conf` and change the value of the parameter `dbms.directories.data`.
+According to your needs, you can change the neo4 configuration ( `/etc/neo4j/neo4j.conf` ) : 
+* `dbms.directories.data` : to set where neo4j should store data.
+* `dbms.memory.pagecache.size` : The amount of memory to use for mapping the store files.
+* `dbms.connectors.default_listen_address` : uncomment and set it to `0.0.0.0` to allow access to neo4j from outside.
+* `dbms.connector.bolt.listen_address`: uncomment and set it to `0.0.0.0:7687` to allow access to neo4j from outside.
+* `dbms.connector.http.listen_address` : uncomment and set it to `0.0.0.0:7474` to allow access to neo4j from outside.
+* `dbms.connector.https.listen_address` : uncomment and set it to `0.0.0.0:7473` to allow access to neo4j from outside.
 
 ### Check if neo4j is running.
 In the console, type `service neo4j status`, you should get a reponse looking like this : 
