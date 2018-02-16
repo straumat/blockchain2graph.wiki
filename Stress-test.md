@@ -1,10 +1,10 @@
 Stress test are made on a Kimsufi - 4G Atom 1x1 To
 
-
-Markdown | Less | Pretty
---- | --- | ---
-*Still* | `renders` | **nicely**
-1 | 2 | 3
+Build | 1 hour | 3 hours | 1 Day
+--- | --- | --- | ---
+386 | 5 806 | 13 821 | 35 390
+404 | 5 119 | 12 746 | 31 815
+405 | 5 848 | 14 218 | 38 724
 
 This is the script used to benchmark blockchain2graph : 
 
