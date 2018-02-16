@@ -1,7 +1,7 @@
 Stress test are made on a Atom with 4G Ram and 1 To of hard drive
 
 Build | 1 hour | 1 Day
---- | --- | --- | ---
+--- | --- | ---
 386 | 5 806 blocks | 35 390 blocks
 404 | 5 119 blocks | 31 815 blocks
 405 | 5 848 blocks | 38 724 blocks
