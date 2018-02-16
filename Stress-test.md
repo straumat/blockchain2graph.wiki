@@ -2,9 +2,9 @@ Stress test are made on a Kimsufi - 4G Atom 1x1 To
 
 Build | 1 hour | 3 hours | 1 Day
 --- | --- | --- | ---
-386 | 5 806 | 13 821 | 35 390
-404 | 5 119 | 12 746 | 31 815
-405 | 5 848 | 14 218 | 38 724
+386 | 5 806 blocks | 13 821 blocks | 35 390 blocks
+404 | 5 119 blocks | 12 746 blocks | 31 815 blocks
+405 | 5 848 blocks | 14 218 blocks | 38 724 blocks
 
 This is the script used to benchmark blockchain2graph : 
 
