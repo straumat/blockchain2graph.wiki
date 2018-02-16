@@ -291,13 +291,3 @@ mv blockchain2graph.war /var/lib/tomcat8/webapps
 You can now connect to the blockchain2graph console at : `http://YOUR_IP:YOUR_PORT/blockchain2graph/`.
 
 If it's not working, check the tomcat logs by looking at the file `/var/lib/tomcat8/logs/catalina.out`.
-
-## Create indexes.
-To improve the speed of the process, you can create indexes :
-```
-cypher-shell -u neo4j -p NEO4J_PASSWORD 'CREATE CONSTRAINT ON (n:BitcoinAddress) ASSERT n.address IS UNIQUE;'
-cypher-shell -u neo4j -p NEO4J_PASSWORD 'CREATE CONSTRAINT ON (n:BitcoinBlock) ASSERT n.hash IS UNIQUE;'
-cypher-shell -u neo4j -p NEO4J_PASSWORD 'CREATE CONSTRAINT ON (n:BitcoinTransaction) ASSERT n.txid IS UNIQUE;  '
-cypher-shell -u neo4j -p NEO4J_PASSWORD 'CREATE INDEX ON :BitcoinBlock(height);'
-cypher-shell -u neo4j -p NEO4J_PASSWORD 'CREATE INDEX ON :BitcoinTransactionOutput(txid, n);'
-```
