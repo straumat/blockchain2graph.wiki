@@ -1,3 +1,8 @@
+Stress test are made on a Kimsufi - 4G Atom 1x1 To
+| Tables        | Are           | Cool  |
+| ------------- |:-------------:| -----:|
+| col 3 is      | right-aligned | $1600 |
+
 This is the script used to benchmark blockchain2graph : 
 
 ```
