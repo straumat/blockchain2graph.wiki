@@ -1,4 +1,4 @@
-Stress test are made on a Kimsufi - 4G Atom 1x1 To
+Stress test are made on a Atom with 4G Ram and 1 To of hard drive
 
 Build | 1 hour | 3 hours | 1 Day
 --- | --- | --- | ---
