@@ -273,7 +273,6 @@ And change the configuration parameters according to your needs :
 * `bitcoind.port` : Bitcoind server port to connect to.
 * `bitcoind.username` : Bitcoind username to connect to.
 * `bitcoind.password` : Bitcoind password to connect to.
-* `bitcoind.buffer.size` : Buffer size for bitcoind data.
 * `spring.data.neo4j.uri` : Connection URI to connect to the neo4j database (example : `bolt://neo4j:b2g@localhost`).
 
 Last step, put this file back into the blockchain2graph war with the command :
