@@ -57,6 +57,8 @@ service tomcat8 start
 sleep 1d
 echo After one day
 cypher-shell -u neo4j -p b2g135! 'MATCH (n:BitcoinBlock) RETURN count(n);
+
+service tomcat8 stop
 ```
 
 To run it, use this command : `rm nohup.out ; nohup ./perf.sh &`
