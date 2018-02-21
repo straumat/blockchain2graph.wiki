@@ -60,4 +60,4 @@ cypher-shell -u neo4j -p b2g135! 'MATCH (n:BitcoinBlock) RETURN count(n);'
 service tomcat8 stop
 ```
 
-To run it, use this command : `rm nohup.out ; nohup ./perf.sh &`
+To run it, use this command : `chmod +x nohup.out;rm nohup.out ; nohup ./perf.sh &`
