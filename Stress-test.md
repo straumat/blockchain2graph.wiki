@@ -5,7 +5,7 @@ Build | 1 hour | 1 day
 [386](https://github.com/straumat/blockchain2graph/commit/81111b0b33bdd45bd07356832f0fe47a5d93a19c) | 5 806 blocks | 35 390 blocks
 [404](https://github.com/straumat/blockchain2graph/commit/ec8e4d9dff523ed7b698fdca145c9c17e721ad7f) | 5 119 blocks | 31 815 blocks
 [405](https://github.com/straumat/blockchain2graph/commit/f7f7817f6d4a9c4bad8b1ff3cae24c80eb92ce31) | 5 848 blocks | 38 724 blocks
-[413](https://github.com/straumat/blockchain2graph/commit/772ac740aea4837897342224543baff90f9b792a) | 5 558 blocks | X blocks
+[413](https://github.com/straumat/blockchain2graph/commit/772ac740aea4837897342224543baff90f9b792a) | 5 050 blocks | 37454 blocks
 
 This is the script used to benchmark blockchain2graph : 
 
