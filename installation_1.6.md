@@ -231,7 +231,7 @@ Set a new configuration in the `setenv.sh` file in the `/usr/share/tomcat8/bin/`
 
 The content should be : 
 ```
-export CATALINA_OPTS="-server -Xms3000m -Xmx3000m -Dsun.net.client.defaultConnectTimeout=10000 -Dsun.net.client.defaultReadTimeout=10000 -XX:+UseG1GC"
+export CATALINA_OPTS="-server -Xms3000m -Xmx3000m -Dsun.net.client.defaultConnectTimeout=60000 -Dsun.net.client.defaultReadTimeout=60000 -XX:+UseG1GC"
 ```
 and restart Tomcat :
 ```
