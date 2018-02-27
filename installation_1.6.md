@@ -1,3 +1,5 @@
+_This installation was tested on 8 vCPU / 30 GO RAM_
+
 ## Debian server (release 8.7).
 The operation system we choosed is [Debian Jessie](https://www.debian.org/releases/jessie/), you can download it [here](https://www.debian.org/distrib/netinst).
 
@@ -178,11 +180,13 @@ echo "deb http://debian.neo4j.org/repo stable/" | tee /etc/apt/sources.list.d/ne
 ### Install.
 Install neo4j with this command :
 ```
-apt-get update;apt-get -y install neo4j=3.3.2;apt-mark hold neo4j
+apt-get update;apt-get -y install neo4j=3.3.3;apt-mark hold neo4j
 ```
 According to your needs, you can change the neo4 configuration ( `/etc/neo4j/neo4j.conf` ) : 
 * `dbms.directories.data` : to set where neo4j should store data.
-* `dbms.memory.pagecache.size` : The amount of memory to use for mapping the store files.
+* `dbms.memory.pagecache.size` : The amount of memory to use for mapping the store files. In my case : 16g.
+* `dbms.memory.heap.initial_size` : heap initial size. In my case : 8g.
+* `dbms.memory.heap.max_size` : heap maximal size. In my case : 8g.
 * `dbms.connectors.default_listen_address` : uncomment and set it to `0.0.0.0` to allow access to neo4j from outside.
 * `dbms.connector.bolt.listen_address`: uncomment and set it to `0.0.0.0:7687` to allow access to neo4j from outside.
 * `dbms.connector.http.listen_address` : uncomment and set it to `0.0.0.0:7474` to allow access to neo4j from outside.
@@ -221,11 +225,13 @@ setfacl -R -m u:tomcat8:rwx,d:u:tomcat8:rwx /usr/share/tomcat8/.neo4j/known_host
 ```
 
 ### Change tomcat configuration.
-To deal with memory and thread issues, we will set a new configuration in the `setenv.sh` file in the `/usr/share/tomcat8/bin/` directory.
+Edit the default tomcat configuration file : `/etc/default/tomcat8` and change `JAVA_OPTS` line to `JAVA_OPTS="-Djava.awt.headless=true"`
+
+Set a new configuration in the `setenv.sh` file in the `/usr/share/tomcat8/bin/` directory.
 
 The content should be : 
 ```
-export CATALINA_OPTS="-server -Xms6000m -Xmx6000m -Dsun.net.client.defaultConnectTimeout=60000 -Dsun.net.client.defaultReadTimeout=60000"
+export CATALINA_OPTS="-server -Xms3000m -Xmx3000m -Dsun.net.client.defaultConnectTimeout=10000 -Dsun.net.client.defaultReadTimeout=10000 -XX:+UseG1GC"
 ```
 and restart Tomcat :
 ```
@@ -290,3 +296,12 @@ mv blockchain2graph.war /var/lib/tomcat8/webapps
 You can now connect to the blockchain2graph console at : `http://YOUR_IP:YOUR_PORT/blockchain2graph/`.
 
 If it's not working, check the tomcat logs by looking at the file `/var/lib/tomcat8/logs/catalina.out`.
+
+## Create indexes.
+To improve the speed of the process, you can create indexes :
+```
+cypher-shell -u neo4j -p NEO4J_PASSWORD 'CREATE CONSTRAINT ON (n:BitcoinAddress) ASSERT n.address IS UNIQUE;'
+cypher-shell -u neo4j -p NEO4J_PASSWORD 'CREATE INDEX ON :BitcoinBlock(height);'
+cypher-shell -u neo4j -p NEO4J_PASSWORD 'CREATE CONSTRAINT ON (n:BitcoinTransaction) ASSERT n.txid IS UNIQUE;'
+cypher-shell -u neo4j -p NEO4J_PASSWORD 'CREATE INDEX ON :BitcoinTransactionOutput(txid, n);'
+```
