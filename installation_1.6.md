@@ -1,4 +1,4 @@
-_This installation was tested on 8 vCPU with 30 GO RAM_
+_This installation was tested on 8 vCPU with 30 GO RAM : 76 865 blocks imported after one hour_
 
 ## Debian server (release 8.7).
 The operation system we choosed is [Debian Jessie](https://www.debian.org/releases/jessie/), you can download it [here](https://www.debian.org/distrib/netinst).
