@@ -14,50 +14,42 @@ This is the script used to benchmark blockchain2graph :
 
 # Starting.
 echo `date`
-echo Starting
-echo `bitcoin-cli -datadir=/home/bitcoin/ -conf=/home/bitcoin/.bitcoin/bitcoin.conf getblockcount 2>&1` / `wget -O - http://blockchain.info/q/getblockcount 2>/dev/null`
 
 # Install the application.
-service neo4j stop
-service tomcat8 stop
-rm blockchain2graph.war
-rm -rdf /var/lib/tomcat8/logs/*
-rm -rdf /var/lib/tomcat8/webapps/*
-wget -nv -O blockchain2graph.war https://s3.amazonaws.com/oak-invest/straumat/blockchain2graph/407/407.1/target/blockchain2graph.war
-jar -uf blockchain2graph.war WEB-INF/classes/application.properties
-cp blockchain2graph.war /var/lib/tomcat8/webapps
+sudo service tomcat8 stop
+sudo service neo4j stop
+sudo rm blockchain2graph.war
+sudo rm -rdf /var/lib/tomcat8/logs/*
+sudo rm -rdf /var/lib/tomcat8/webapps/*
+sudo rm -rdf /var/lib/neo4j/data/
+sudo wget -nv -O blockchain2graph.war https://s3.amazonaws.com/oak-invest/straumat/blockchain2graph/425/425.1/target/blockchain2graph.war
+sudo jar -uf blockchain2graph.war WEB-INF/classes/application.properties
+sudo cp blockchain2graph.war /var/lib/tomcat8/webapps
 
-# One hour test.
-service tomcat8 stop
-service neo4j stop
-rm -rdf /var/lib/tomcat8/logs/*
-rm -rdf /var/lib/neo4j/data/
-service neo4j start
-
+# Starting and configuring neo4j.
+sudo service neo4j start
 sleep 60s
 curl -H "Content-Type: application/json" -X POST -d '{"password":"b2g135!"}' -u neo4j:neo4j http://localhost:7474/user/neo4j/password
-service tomcat8 start
 
-sleep 60m
+# Starting tomcat.
+sudo service tomcat8 start
+
+# Adding indexes.
+sleep 60s
+cypher-shell -u neo4j -p b2g135! 'CREATE CONSTRAINT ON (n:BitcoinAddress) ASSERT n.address IS UNIQUE;'
+cypher-shell -u neo4j -p b2g135! 'CREATE INDEX ON :BitcoinBlock(height);'
+cypher-shell -u neo4j -p b2g135! 'CREATE CONSTRAINT ON (n:BitcoinTransaction) ASSERT n.txid IS UNIQUE;'
+cypher-shell -u neo4j -p b2g135! 'CREATE INDEX ON :BitcoinTransactionOutput(txid, n);'
+
+# First benchmark after one hour.
+sleep 1h
 echo After one hour
 cypher-shell -u neo4j -p b2g135! 'MATCH (n:BitcoinBlock) RETURN count(n);'
 
-# One day test.
-service tomcat8 stop
-service neo4j stop
-rm -rdf /var/lib/tomcat8/logs/*
-rm -rdf /var/lib/neo4j/data/
-service neo4j start
-
-sleep 60s
-curl -H "Content-Type: application/json" -X POST -d '{"password":"b2g135!"}' -u neo4j:neo4j http://localhost:7474/user/neo4j/password
-service tomcat8 start
-
-sleep 1d
+# Second benchmark after one day.
+sleep 23h 
 echo After one day
 cypher-shell -u neo4j -p b2g135! 'MATCH (n:BitcoinBlock) RETURN count(n);'
-
-service tomcat8 stop
 ```
 
 To run it, use this command : `chmod +x nohup.out;rm nohup.out ; nohup ./perf.sh &`
