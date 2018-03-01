@@ -23,7 +23,7 @@ sudo rm blockchain2graph.war
 sudo rm -rdf /var/lib/tomcat8/logs/*
 sudo rm -rdf /var/lib/tomcat8/webapps/*
 sudo rm -rdf /var/lib/neo4j/data/
-sudo wget -nv -O https://github.com/straumat/blockchain2graph/releases/download/version-2.0/blockchain2graph.war
+sudo wget -nv -O blockchain2graph.war https://github.com/straumat/blockchain2graph/releases/download/version-2.0/blockchain2graph.war
 sudo jar -uf blockchain2graph.war WEB-INF/classes/application.properties
 sudo cp blockchain2graph.war /var/lib/tomcat8/webapps
 
