@@ -1,4 +1,4 @@
-A docker image is available here : [https://hub.docker.com/r/straumat/blockchain2graph/tags/](https://hub.docker.com/r/straumat/blockchain2graph/tags/).
+A docker image is available here : [https://hub.docker.com/r/straumat/blockchain2graph/](https://hub.docker.com/r/straumat/blockchain2graph/).
 
 * Blockchain2graph installation
   * [Release 2.1](https://github.com/straumat/blockchain2graph/wiki/installation_2.1)
