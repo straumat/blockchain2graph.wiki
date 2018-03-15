@@ -255,7 +255,7 @@ You should get a reply looking like this :
 You can download Blockchain2graph with the command :
 ```
 cd /root
-wget -O blockchain2graph.war https://github.com/straumat/blockchain2graph/releases/download/version-2.0/blockchain2graph.war
+wget -O blockchain2graph.war https://github.com/straumat/blockchain2graph/releases/download/version-2.1/blockchain2graph.war
 ```
 
 ### Configure Blockchain2graph.
