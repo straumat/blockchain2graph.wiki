@@ -1,4 +1,5 @@
-* Blockchain2graph installation : 
+* Blockchain2graph installation
+  * [Release 2.1](https://github.com/straumat/blockchain2graph/wiki/installation_2.1)
   * [Release 2.0](https://github.com/straumat/blockchain2graph/wiki/installation_2.0)
   * [Release 1.5](https://github.com/straumat/blockchain2graph/wiki/installation_1.5)
   * [Release 1.4](https://github.com/straumat/blockchain2graph/wiki/installation_1.4)
