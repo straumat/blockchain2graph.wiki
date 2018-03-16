@@ -1,9 +1,9 @@
 _Before using Docker you have to install it on your system thanks to the documentations : [Docker Installation](https://docs.docker.com/engine/installation/) & [Docker Compose Installation](https://docs.docker.com/compose/install/). To avoid having to sudo every command, do `sudo gpasswd -a $USER docker`._
 
-With docker you can easily launch a complete platform with _bitcoind_, _neo4j_ and a _tomcat_ including _blockchain2graph.war_.
+A docker image is available here : [https://hub.docker.com/r/straumat/blockchain2graph/](https://hub.docker.com/r/straumat/blockchain2graph/). It contains neo4j & blockchain2graph. For the bitcoind data, it connects to our public server.
 
-After building the application with `mvn clean package`, go to the blockchain2graph source directory and type : ` docker-compose up -d`.
+You can retrieve the image with the command : `docker pull straumat/blockchain2graph:2.1-SNAPSHOT`
+
+Then you can run it with `docker run -p 8080:8080 -p 7687:7687 -p 7474:7474 -e SYNC="true" straumat/blockchain2graph:2.1-SNAPSHOT`
 
 You can bow see the blockchain2graph console at [http://localhost:8080/blockchain2graph/](http://localhost:8080/blockchain2graph/) and the neo4j console at [http://localhost:7474/browser/](http://localhost:7474/browser/).
-
-_note : if you need to view logs, just type : `docker-compose logs -f`_.
