@@ -1,4 +1,4 @@
-[A docker image is available !](https://github.com/straumat/blockchain2graph/wiki/Running-with-docker).
+[A docker image is available !](https://github.com/straumat/blockchain2graph/wiki/Running-with-docker)
 
 * Blockchain2graph installation
   * [Release 2.1](https://github.com/straumat/blockchain2graph/wiki/installation_2.1)
