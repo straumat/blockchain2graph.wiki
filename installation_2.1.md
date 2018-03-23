@@ -180,7 +180,7 @@ echo "deb http://debian.neo4j.org/repo stable/" | tee /etc/apt/sources.list.d/ne
 ### Install.
 Install neo4j with this command :
 ```
-apt-get update;apt-get -y install neo4j=3.3.3;apt-mark hold neo4j
+apt-get update;apt-get -y install neo4j=3.3.4;apt-mark hold neo4j
 ```
 According to your needs, you can change the neo4 configuration ( `/etc/neo4j/neo4j.conf` ) : 
 * `dbms.directories.data` : to set where neo4j should store data.
