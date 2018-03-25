@@ -71,5 +71,5 @@ mvn jgitflow:release-finish
 ```
 ### Push all commits and tags
 ```
-git push origin development;git push origin master;git push --tags
+git push --tags;git push origin master;git push origin development
 ```
