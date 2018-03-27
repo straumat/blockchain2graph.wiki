@@ -7,7 +7,7 @@ Build | 1 hour | 1 day | Comments |
 [Build 405](https://github.com/straumat/blockchain2graph/commit/f7f7817f6d4a9c4bad8b1ff3cae24c80eb92ce31) | 5 848 blocks | 38 724 blocks | - |
 [Build 413](https://github.com/straumat/blockchain2graph/commit/772ac740aea4837897342224543baff90f9b792a) | 5 050 blocks | 37 454 blocks | - |
 [Release 2.0](https://github.com/straumat/blockchain2graph/releases/tag/version-2.0) | 5 283 blocks | 30 829 blocks | Slower because transaction are now mandatory with the new neo4j driver |
-[Release 2.1](https://github.com/straumat/blockchain2graph/releases/tag/version-2.1) | 7 277 blocks | 42 526 blocks | Moving to neo4j 3.3.4 |
+[Release 2.1](https://github.com/straumat/blockchain2graph/releases/tag/version-2.1) | 6 161 blocks | 3 5416 blocks | Moving to neo4j 3.3.4 |
 
 This is the script used to benchmark blockchain2graph : 
 
