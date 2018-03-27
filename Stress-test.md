@@ -36,13 +36,6 @@ curl -H "Content-Type: application/json" -X POST -d '{"password":"b2g135!"}' -u 
 # Starting tomcat.
 sudo service tomcat8 start
 
-# Adding indexes.
-sleep 60s
-cypher-shell -u neo4j -p b2g135! 'CREATE CONSTRAINT ON (n:BitcoinAddress) ASSERT n.address IS UNIQUE;'
-cypher-shell -u neo4j -p b2g135! 'CREATE INDEX ON :BitcoinBlock(height);'
-cypher-shell -u neo4j -p b2g135! 'CREATE CONSTRAINT ON (n:BitcoinTransaction) ASSERT n.txid IS UNIQUE;'
-cypher-shell -u neo4j -p b2g135! 'CREATE INDEX ON :BitcoinTransactionOutput(txid, n);'
-
 # First benchmark after one hour.
 sleep 1h
 echo After one hour
