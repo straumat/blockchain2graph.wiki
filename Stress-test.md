@@ -8,6 +8,7 @@ Build | 1 hour | 1 day | Comments |
 [Build 413](https://github.com/straumat/blockchain2graph/commit/772ac740aea4837897342224543baff90f9b792a) | 5 050 blocks | 37 454 blocks | - |
 [Release 2.0](https://github.com/straumat/blockchain2graph/releases/tag/version-2.0) | 5 283 blocks | 30 829 blocks | Slower because transaction are now mandatory with the new neo4j driver |
 [Release 2.1](https://github.com/straumat/blockchain2graph/releases/tag/version-2.1) | 6 161 blocks | 35 416 blocks | Moving to neo4j 3.3.4 |
+[Build 447](https://github.com/straumat/blockchain2graph/commit/4a0f2fa480ae40cca8be0ed297fb7b126ffb9497)| 6 146 blocks | 43 109 blocks | Removed constraint on transaction txid / addresses cache / no depth to retrieve block |
 
 This is the script used to benchmark blockchain2graph : 
 
