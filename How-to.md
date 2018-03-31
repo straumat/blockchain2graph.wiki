@@ -62,6 +62,7 @@ rm blockchain2graph.war;service tomcat8 stop;service neo4j stop;rm -rdf /var/lib
 In the blockchain2graph directory.
 
 ### Start the release
+First of all, change the docker-compose release number of blockchain2graph.
 ```
 mvn jgitflow:release-start
 ```
