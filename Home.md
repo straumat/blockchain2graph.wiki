@@ -1,6 +1,7 @@
 [A docker image is available !](https://github.com/straumat/blockchain2graph/wiki/Running-with-docker)
 
 * Blockchain2graph installation
+  * [Release 2.2](https://github.com/straumat/blockchain2graph/wiki/installation_2.2)
   * [Release 2.1](https://github.com/straumat/blockchain2graph/wiki/installation_2.1)
   * [Release 2.0](https://github.com/straumat/blockchain2graph/wiki/installation_2.0)
   * [Release 1.5](https://github.com/straumat/blockchain2graph/wiki/installation_1.5)
