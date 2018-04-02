@@ -5,7 +5,7 @@ The operation system we choosed is [Debian Stretch](https://www.debian.org/relea
 
 Some packages need to be installed in order to make blockchain2graph work. You can install them all with this command :
 ```
-apt-get -y install automake build-essential module-assistant autoconf libssl-dev libboost-dev libboost-chrono-dev libboost-filesystem-dev libboost-program-options-dev libboost-system-dev libboost-test-dev libboost-thread-dev git libtool shtool autogen pkg-config vim libevent-dev wget curl locate ntp htop openjdk-8-jre;apt-get update;apt-get -y upgrade
+apt-get -y install automake build-essential module-assistant autoconf libssl-dev libboost-dev libboost-chrono-dev libboost-filesystem-dev libboost-program-options-dev libboost-system-dev libboost-test-dev libboost-thread-dev git libtool shtool autogen pkg-config vim libevent-dev wget curl locate ntp htop openjdk-8-jdk;apt-get update;apt-get -y upgrade
 ```
 
 ## Bitcoin core (release 0.16.x).
@@ -129,6 +129,7 @@ You should get a reply looking this :
   }
 }
 ```
+
 ## Neo4j (release 3.3.x).
 
 ### Add the repository.
@@ -171,61 +172,22 @@ curl -H "Content-Type: application/json" -X POST -d '{"password":"YOUR_NEW_PASSW
 
 _note : wait a bit before running this command because neo4j needs some time to start._
 
-## Tomcat (release 8).
-
-### Install Tomcat.
-Tomcat is included in the default Debian repositories so installing it is simple. Just type :
-```
-apt-get update;apt-get -y install tomcat8
-```
-
-To allow Tomcat applications to access Neo4j, we need to create a Neo4j `known_hosts` file the following commands : 
-```
-mkdir /usr/share/tomcat8/.neo4j
-touch /usr/share/tomcat8/.neo4j/known_hosts
-setfacl -R -m u:tomcat8:rwx,d:u:tomcat8:rwx /usr/share/tomcat8/.neo4j/known_hosts
-```
-
-### Change tomcat configuration.
-Edit the default tomcat configuration file : `/etc/default/tomcat8` and change `JAVA_OPTS` line to `JAVA_OPTS="-Djava.awt.headless=true"`
-
-Set a new configuration in the `setenv.sh` file in the `/usr/share/tomcat8/bin/` directory.
-
-The content should be : 
-```
-export CATALINA_OPTS="-server -Xms3000m -Xmx3000m -Dsun.net.client.defaultConnectTimeout=60000 -Dsun.net.client.defaultReadTimeout=60000 -XX:+UseG1GC"
-```
-and restart Tomcat :
-```
-service tomcat8 restart
-```
-
-### Check if Tomcat is running.
-To check if Tomcat is running, you can type : `service tomcat8 status`
-
-You should get a reply looking like this :
-```
-● tomcat8.service - LSB: Start Tomcat.
-   Loaded: loaded (/etc/init.d/tomcat8)
-   Active: active (running) since mer. 2016-11-16 22:32:02 CET; 26min ago
-  Process: 2012 ExecStart=/etc/init.d/tomcat8 start (code=exited, status=0/SUCCESS)
-```
-
 ## Blockchain2graph.
 
 ### Download Blockchain2graph.
 You can download Blockchain2graph with the command :
 ```
-cd /root
-wget -O blockchain2graph.war https://github.com/straumat/blockchain2graph/releases/download/version-2.2/blockchain2graph.war
+mkdir /var/blockchain2graph
+wget -O /var/blockchain2graph/blockchain2graph.jar https://github.com/straumat/blockchain2graph/releases/download/version-2.2/blockchain2graph.jar
 ```
 
 ### Configure Blockchain2graph.
-Now that we have downloaded blockchain2graph.war, we have to update the blockchain2graph configuration file.
+Now that we have downloaded blockchain2graph.jar, we have to update the blockchain2graph configuration file.
 
 First step, extract the default configuration from the war :
 ```
-jar xvf blockchain2graph.war WEB-INF/classes/application.properties
+cd /var/blockchain2graph
+jar xvf blockchain2graph.jar WEB-INF/classes/application.properties
 ```
 
 Second step, edit it with your favorite text editor :
