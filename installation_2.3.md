@@ -129,46 +129,6 @@ You should get a reply looking this :
   }
 }
 ```
-
-## Java (release 8.x).
-
-### Add Java 8 PPA.
-To install Java in a proper way, you have to add the `webupd8team Java PPA` repository with the command : 
-```
-add-apt-repository "deb http://ppa.launchpad.net/webupd8team/java/ubuntu yakkety main"
-
-```
-
-Then, you have to import GPG key to validate packages before installing them :   
-```
-apt-key adv --keyserver keyserver.ubuntu.com --recv-keys C2518248EEA14886
-```
-
-### Install.
-Now use the following command to install Java 8 on your Debian :
-```
-apt-get update;apt-get -y install  oracle-java8-installer;apt-get -y install oracle-java8-set-default
-```
-
-### Check Java version.
-At this stage you have installed oracle Java on your Debian system. Use the following command to check that the one you installed is the default one on your system :  
-```
-java -version
-```
-
-You should see something like that appears :
-```
-java version "1.8.0_151"
-Java(TM) SE Runtime Environment (build 1.8.0_151-b12)
-Java HotSpot(TM) 64-Bit Server VM (build 25.151-b12, mixed mode)
-```
-
-### Create a link for defaut release.
-The last step for your Java setup is to create a link to allow Tomcat8 and Neo4j deamons to find the correct Java sdk :
-```
-ln -s /usr/lib/jvm/java-8-oracle /usr/lib/jvm/default-java
-```
-
 ## Neo4j (release 3.3.x).
 
 ### Add the repository.
@@ -182,7 +142,7 @@ echo "deb http://debian.neo4j.org/repo stable/" | tee /etc/apt/sources.list.d/ne
 ### Install.
 Install neo4j with this command :
 ```
-apt-get update;apt-get -y install neo4j=3.3.4;apt-mark hold neo4j
+apt-get update;apt-get -y install neo4j=1:3.3.4;apt-mark hold neo4j
 ```
 According to your needs, you can change the neo4 configuration ( `/etc/neo4j/neo4j.conf` ) : 
 * `dbms.directories.data` : to set where neo4j should store data.
