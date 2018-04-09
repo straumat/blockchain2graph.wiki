@@ -187,12 +187,12 @@ Now that we have downloaded blockchain2graph.jar, we have to update the blockcha
 First step, extract the default configuration from the war :
 ```
 cd /var/blockchain2graph
-jar xvf blockchain2graph.jar WEB-INF/classes/application.properties
+jar xvf blockchain2graph.jar BOOT-INF/classes/application.properties
 ```
 
 Second step, edit it with your favorite text editor :
 ```
-vim WEB-INF/classes/application.properties
+vim BOOT-INF/classes/application.properties
 ```
 
 And change the configuration parameters according to your needs :
@@ -203,11 +203,11 @@ And change the configuration parameters according to your needs :
 * `bitcoind.port` : Bitcoind server port to connect to.
 * `bitcoind.username` : Bitcoind username to connect to.
 * `bitcoind.password` : Bitcoind password to connect to.
-* `spring.data.neo4j.uri` : Connection URI to connect to the neo4j database (example : `bolt://neo4j:b2g@localhost`).
+* `spring.data.neo4j.uri` : Connection URI to connect to the neo4j database (example : `bolt://neo4j:b2g135!@localhost`).
 
 Last step, put this file back into the blockchain2graph war with the command :
 ```
-jar -uf blockchain2graph.war WEB-INF/classes/application.properties
+jar -uf blockchain2graph.jar BOOT-INF/classes/application.properties
 ```
 
 ### Deploy blockchain2graph in Tomcat.
