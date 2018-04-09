@@ -11,23 +11,23 @@ apt-get update;apt-get -y install automake build-essential module-assistant auto
 ## Bitcoin core (release 0.16.x).
 The next step is now to [download Bitcoin core sources from github](https://github.com/bitcoin/bitcoin/branches), build it and create a Linux daemon.
 
+### Create a system user.
+```
+useradd -s /usr/sbin/nologin -r -m -d /home/bitcoin bitcoind
+```
+
 ### Get the sources.
 ```
-cd /root  
+cd /home/bitcoin  
 git clone -b v0.16.0 https://github.com/bitcoin/bitcoin.git
 ```
 
 ### Compile and install.
 ```
-cd /root/bitcoin
+cd /home/bitcoin/bitcoin
 ./autogen.sh
 ./configure --without-gui --disable-wallet
 make && make install
-```
-
-### Create a system user.
-```
-useradd -s /usr/sbin/nologin -r -m -d /home/bitcoin bitcoind
 ```
 
 ### Set bitcoind configuration.
