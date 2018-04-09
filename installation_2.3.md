@@ -233,7 +233,7 @@ Description=Blockchain2graph
 After=syslog.target
  
 [Service]
-User=baeldung
+User=blockchain2graph
 ExecStart=/var/blockchain2graph/blockchain2graph.jar SuccessExitStatus=143 
  
 [Install] 
