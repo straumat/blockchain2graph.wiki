@@ -11,7 +11,7 @@ apt-get update;apt-get -y install automake build-essential module-assistant auto
 ## Bitcoin core (release 0.16.x).
 The next step is now to [download Bitcoin core sources from github](https://github.com/bitcoin/bitcoin/branches), build it and create a Linux daemon.
 
-### Create a system user.
+### Create a user.
 ```
 useradd -s /usr/sbin/nologin -r -m -d /home/bitcoin bitcoind
 ```
@@ -174,6 +174,11 @@ _note : wait a bit before running this command because neo4j needs some time to 
 
 ## Blockchain2graph.
 
+### Create a user.
+```
+useradd -s /usr/sbin/nologin -r -m -d /home/blockchain2graph blockchain2graph
+```
+
 ### Download Blockchain2graph.
 You can download Blockchain2graph with the command :
 ```
@@ -210,11 +215,32 @@ Last step, put this file back into the blockchain2graph war with the command :
 jar -uf blockchain2graph.jar BOOT-INF/classes/application.properties
 ```
 
-### Deploy blockchain2graph in Tomcat.
-To deploy the war, you just have to copy it to the tomcat webapps directory :
+### Setup rights
+We will change the owner of the jar
 ```
-mv blockchain2graph.war /var/lib/tomcat8/webapps
+chown blockchain2graph:blockchain2graph /var/blockchain2graph/blockchain2graph.jar
 ```
+
+### Create a service.
+We will now create a service to run blockchain2graph : 
+```
+touch /etc/systemd/system/blockchain2graph.service
+```
+Here is the content : 
+```
+[Unit]
+Description=Blockchain2graph
+After=syslog.target
+ 
+[Service]
+User=baeldung
+ExecStart=/var/blockchain2graph/blockchain2graph.jar SuccessExitStatus=143 
+ 
+[Install] 
+WantedBy=multi-user.target
+```
+
+### Create a service.
 
 ### Check if blockchain2graph is running.
 You can now connect to the blockchain2graph console at : `http://YOUR_IP:YOUR_PORT/blockchain2graph/`.
