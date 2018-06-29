@@ -1,9 +1,9 @@
 # How-to
 
 ## Reset the database.
-First, stop tomcat8 & neo4j services with the commands : 
+First, stop neo4j services with the command : 
 ```
-service tomcat8 stop;service neo4j stop
+service neo4j stop
 ```
 
 Then, delete all the data : 
@@ -19,11 +19,6 @@ service neo4j start
 You will have to set again the password with the command : 
 ```
 curl -H "Content-Type: application/json" -X POST -d '{"password":"YOUR_NEW_PASSWORD"}' -u neo4j:neo4j http://localhost:7474/user/neo4j/password
-```
-
-restart tomcat : 
-```
-service tomcat8 start
 ```
 
 ## Database backup
@@ -47,19 +42,9 @@ jstatd -J-Djava.security.policy=jstatd.policy
 
 On your computer, run `jvisualvm` and connect to your server.
 
-## Commands for deployment.
-
-### Deploy a new application.
-```
-rm blockchain2graph.war;service tomcat8 stop;rm -rdf /var/lib/tomcat8/logs/*;rm -rdf /var/lib/tomcat8/webapps/*;service tomcat8 start;wget -O blockchain2graph.war https://s3.amazonaws.com/oak-invest/straumat/blockchain2graph/119/119.1/target/blockchain2graph-0.2-SNAPSHOT.war;jar -uf blockchain2graph.war WEB-INF/classes/application.properties;cp blockchain2graph.war /var/lib/tomcat8/webapps
-```
-
-### Deploy a new application and reset the database.
-```
-rm blockchain2graph.war;service tomcat8 stop;service neo4j stop;rm -rdf /var/lib/tomcat8/logs/*;rm -rdf /var/lib/tomcat8/webapps/*;rm -rdf /var/lib/neo4j/data/;service neo4j start;service tomcat8 start;sleep 60;curl -H "Content-Type: application/json" -X POST -d '{"password":"PASSWORD"}' -u neo4j:neo4j http://localhost:7474/user/neo4j/password;rm blockchain2graph.war;wget -O blockchain2graph.war https://s3.amazonaws.com/oak-invest/straumat/blockchain2graph/119/119.1/target/blockchain2graph-0.2-SNAPSHOT.war;jar -uf blockchain2graph.war WEB-INF/classes/application.properties;cp blockchain2graph.war /var/lib/tomcat8/webapps
-```
 ## Make a release.
-In the blockchain2graph directory.
+
+First, change the docker release in docker-compose, then, in the blockchain2graph directory.
 
 ### Start the release
 First of all, change the docker-compose release number of blockchain2graph.
