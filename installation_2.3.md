@@ -180,44 +180,18 @@ mkdir /var/blockchain2graph
 wget -O /var/blockchain2graph/blockchain2graph-bitcoin.jar https://github.com/straumat/blockchain2graph/releases/download/version-3.0/blockchain2graph.jar
 ```
 
-### Configure Blockchain2graph.
-Now that we have downloaded `blockchain2graph-bitcoin.jar`, we have to update the blockchain2graph configuration file.
-
-First step, extract the default configuration from the war :
-```
-cd /var/blockchain2graph
-jar xvf blockchain2graph-bitcoin.jar BOOT-INF/classes/application.properties
-```
-
-Second step, edit it with your favorite text editor :
-```
-vim BOOT-INF/classes/application.properties
-```
-
-And change the configuration parameters according to your needs :
-* `bitcoind.hostname` : Bitcoind server ip to connect to.
-* `bitcoind.port` : Bitcoind server port to connect to.
-* `bitcoind.username` : Bitcoind username to connect to.
-* `bitcoind.password` : Bitcoind password to connect to.
-* `spring.data.neo4j.uri` : Connection URI to connect to the neo4j database (example : `bolt://neo4j:b2g135!@localhost`).
-
-Last step, put this file back into the blockchain2graph war with the command :
-```
-jar -uf blockchain2graph-bitcoin.jar BOOT-INF/classes/application.properties
-```
-
-### Setup rights
+### Setup rights.
 We will change the owner of the jar
 ```
 chown blockchain2graph:blockchain2graph /var/blockchain2graph/blockchain2graph-bitcoin.jar
 ```
 
-### Create a service.
+### Create a service and set configuration.
 We will now create a service to run blockchain2graph : 
 ```
 touch /etc/systemd/system/blockchain2graph-bitcoin.service
 ```
-Here is the content : 
+Here is the content, change it acording to your configuration : 
 ```
 [Unit]
 Description=Blockchain2graph-bitcoin
@@ -228,7 +202,7 @@ Environment="SPRING_DATA_NEO4J_URI=bolt://neo4j:b2g135!@localhost"
 Environment="BITCOINCORE_HOSTNAME=5.196.65.205"
 Environment="BITCOINCORE_PORT=8332"
 Environment="BITCOINCORE_USERNAME=bitcoinrpc"
-Environment="BITCOINCORE_PASSWORD=RkDy3tgCYdmCEqY1VdfdfhTswiRva"
+Environment="BITCOINCORE_PASSWORD=JRkDy3tgCYdmCEqY1VdfdfhTswiRva"
 ExecStart=/usr/bin/java -jar /var/blockchain2graph/blockchain2graph-bitcoin.jar SuccessExitStatus=143
 
 [Install]
@@ -240,4 +214,4 @@ You can start blockchain2graph with the command : `service blockchain2graph-bitc
 ### Check if blockchain2graph is running.
 You can now connect to the blockchain2graph console at : `http://YOUR_IP:YOUR_PORT/blockchain2graph/`.
 
-If it's not working, check the logs by looking at the file `/var/syslog`.
+If it's not working, check the logs by looking at the file `/var/log/syslog`.
