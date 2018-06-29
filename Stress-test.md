@@ -1,3 +1,15 @@
+Those tests are made with the benchmark docker image.
+
+Stress test : 
+Build | 1 day | Comments |
+--- | --- | - |
+Build 587 |32 591 blocks | - |
+
+
+
+---- 
+Old tests
+
 Stress test are made on a Atom with 4G Ram and 1 To of hard drive
 
 Build | 1 hour | 1 day | Comments |
