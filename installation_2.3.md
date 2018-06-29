@@ -177,16 +177,16 @@ useradd -s /usr/sbin/nologin -r -m -d /home/blockchain2graph blockchain2graph
 You can download Blockchain2graph with the command :
 ```
 mkdir /var/blockchain2graph
-wget -O /var/blockchain2graph/blockchain2graph.jar https://github.com/straumat/blockchain2graph/releases/download/version-2.2/blockchain2graph.jar
+wget -O /var/blockchain2graph/blockchain2graph-bitcoin.jar https://github.com/straumat/blockchain2graph/releases/download/version-3.0/blockchain2graph.jar
 ```
 
 ### Configure Blockchain2graph.
-Now that we have downloaded blockchain2graph.jar, we have to update the blockchain2graph configuration file.
+Now that we have downloaded `blockchain2graph-bitcoin.jar`, we have to update the blockchain2graph configuration file.
 
 First step, extract the default configuration from the war :
 ```
 cd /var/blockchain2graph
-jar xvf blockchain2graph.jar BOOT-INF/classes/application.properties
+jar xvf blockchain2graph-bitcoin.jar BOOT-INF/classes/application.properties
 ```
 
 Second step, edit it with your favorite text editor :
@@ -195,9 +195,6 @@ vim BOOT-INF/classes/application.properties
 ```
 
 And change the configuration parameters according to your needs :
-* `blockchain2graph.address` : Your server IP Address (used by the console).
-* `blockchain2graph.port` : Your server port (used by the console).
-* `blockchain2graph.date.format` : Date format used to display date in the console.
 * `bitcoind.hostname` : Bitcoind server ip to connect to.
 * `bitcoind.port` : Bitcoind server port to connect to.
 * `bitcoind.username` : Bitcoind username to connect to.
@@ -206,35 +203,34 @@ And change the configuration parameters according to your needs :
 
 Last step, put this file back into the blockchain2graph war with the command :
 ```
-jar -uf blockchain2graph.jar BOOT-INF/classes/application.properties
+jar -uf blockchain2graph-bitcoin.jar BOOT-INF/classes/application.properties
 ```
 
 ### Setup rights
 We will change the owner of the jar
 ```
-chown blockchain2graph:blockchain2graph /var/blockchain2graph/blockchain2graph.jar
+chown blockchain2graph:blockchain2graph /var/blockchain2graph/blockchain2graph-bitcoin.jar
 ```
 
 ### Create a service.
 We will now create a service to run blockchain2graph : 
 ```
-touch /etc/systemd/system/blockchain2graph.service
+touch /etc/systemd/system/blockchain2graph-bitcoin.service
 ```
 Here is the content : 
 ```
 [Unit]
-Description=Blockchain2graph
+Description=Blockchain2graph-bitcoin
 After=syslog.target
  
 [Service]
 User=blockchain2graph
-ExecStart=/var/blockchain2graph/blockchain2graph.jar SuccessExitStatus=143 
+ExecStart=/usr/bin/java -jar /var/blockchain2graph/blockchain2graph-bitcoin.jar SuccessExitStatus=143 
  
 [Install] 
 WantedBy=multi-user.target
 ```
 
-### Create a service.
 
 ### Check if blockchain2graph is running.
 You can now connect to the blockchain2graph console at : `http://YOUR_IP:YOUR_PORT/blockchain2graph/`.
