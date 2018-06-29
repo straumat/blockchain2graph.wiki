@@ -1,5 +1,3 @@
-_This installation was tested on 8 vCPU with 30 GO RAM : 67 817 blocks imported in one hour / 186 547 blocks in one day._
-
 ## Debian server (release 9.4).
 The operation system we choosed is [Debian Stretch](https://www.debian.org/releases/stretch/), you can download it [here](https://www.debian.org/distrib/netinst).
 
@@ -19,7 +17,7 @@ useradd -s /usr/sbin/nologin -r -m -d /home/bitcoin bitcoind
 ### Get the sources.
 ```
 cd /home/bitcoin  
-git clone -b v0.16.0 https://github.com/bitcoin/bitcoin.git
+git clone -b v0.16.1 https://github.com/bitcoin/bitcoin.git
 ```
 
 ### Compile and install.
@@ -39,8 +37,6 @@ mkdir /home/bitcoin/.bitcoin
 touch /home/bitcoin/.bitcoin/bitcoin.conf
 ```
 
-Blockchain2graph needs to connect to a bitcoind node accepting REST queries and replying to `getrawtransaction` queries. 
-
 This is the content of the configuration file you have to setup :
 
 ```
@@ -52,8 +48,6 @@ rest=1
 rpcallowip=AN_IP_ADRESS_TO_ALLOW
 rpcallowip=ANOTHER_IP_ADRESS_TO_ALLOW
 ```
-
-To improve performances, you can set a higher number of threads who will deal with the rpc request by adding a parameter `rpcthreads=16`. 
 
 A sample `bitcoin.conf` file is available [here](https://gist.github.com/straumat/9c5b91edeea98ffb5beda9cf7963cfa6).
 
