@@ -177,7 +177,7 @@ useradd -s /usr/sbin/nologin -r -m -d /home/blockchain2graph blockchain2graph
 You can download Blockchain2graph with the command :
 ```
 mkdir /var/blockchain2graph
-wget -O /var/blockchain2graph/blockchain2graph-bitcoin.jar https://github.com/straumat/blockchain2graph/releases/download/version-3.0/blockchain2graph.jar
+wget -O /var/blockchain2graph/blockchain2graph-bitcoin.jar https://github.com/straumat/blockchain2graph/releases/download/version-3.0/blockchain2graph-bitcoin.jar
 ```
 
 ### Setup rights.
