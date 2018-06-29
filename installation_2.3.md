@@ -230,9 +230,9 @@ ExecStart=/usr/bin/java -jar /var/blockchain2graph/blockchain2graph-bitcoin.jar 
 [Install] 
 WantedBy=multi-user.target
 ```
-
+You can start blockchain2graph with the command : `service blockchain2graph-bitcoin start`
 
 ### Check if blockchain2graph is running.
 You can now connect to the blockchain2graph console at : `http://YOUR_IP:YOUR_PORT/blockchain2graph/`.
 
-If it's not working, check the tomcat logs by looking at the file `/var/lib/tomcat8/logs/catalina.out`.
+If it's not working, check the logs by looking at the file `/var/syslog`.
