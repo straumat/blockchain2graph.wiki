@@ -222,13 +222,18 @@ Here is the content :
 [Unit]
 Description=Blockchain2graph-bitcoin
 After=syslog.target
- 
+
 [Service]
-User=blockchain2graph
-ExecStart=/usr/bin/java -jar /var/blockchain2graph/blockchain2graph-bitcoin.jar SuccessExitStatus=143 
- 
-[Install] 
+Environment="SPRING_DATA_NEO4J_URI=bolt://neo4j:b2g135!@localhost"
+Environment="BITCOINCORE_HOSTNAME=5.196.65.205"
+Environment="BITCOINCORE_PORT=8332"
+Environment="BITCOINCORE_USERNAME=bitcoinrpc"
+Environment="BITCOINCORE_PASSWORD=RkDy3tgCYdmCEqY1VdfdfhTswiRva"
+ExecStart=/usr/bin/java -jar /var/blockchain2graph/blockchain2graph-bitcoin.jar SuccessExitStatus=143
+
+[Install]
 WantedBy=multi-user.target
+
 ```
 You can start blockchain2graph with the command : `service blockchain2graph-bitcoin start`
 
