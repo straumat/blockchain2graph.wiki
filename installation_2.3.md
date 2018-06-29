@@ -212,6 +212,6 @@ WantedBy=multi-user.target
 You can start blockchain2graph with the command : `service blockchain2graph-bitcoin start`
 
 ### Check if blockchain2graph is running.
-You can now connect to the blockchain2graph console at : `http://YOUR_IP:YOUR_PORT/blockchain2graph/`.
+You can now connect to the blockchain2graph console at : `http://YOUR_IP:YOUR_PORT/`.
 
 If it's not working, check the logs by looking at `/var/log/syslog`.
