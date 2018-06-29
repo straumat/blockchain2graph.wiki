@@ -214,4 +214,4 @@ You can start blockchain2graph with the command : `service blockchain2graph-bitc
 ### Check if blockchain2graph is running.
 You can now connect to the blockchain2graph console at : `http://YOUR_IP:YOUR_PORT/blockchain2graph/`.
 
-If it's not working, check the logs by looking at the file `/var/log/syslog`.
+If it's not working, check the logs by looking at `/var/log/syslog`.
