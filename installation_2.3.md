@@ -141,9 +141,9 @@ apt-get update;apt-get -y install neo4j=1:3.4.1;apt-mark hold neo4j
 ```
 According to your needs, you can change the neo4 configuration ( `/etc/neo4j/neo4j.conf` ) : 
 * `dbms.directories.data` : to set where neo4j should store data.
-* `dbms.memory.pagecache.size` : The amount of memory to use for mapping the store files. In my case : 16g.
-* `dbms.memory.heap.initial_size` : heap initial size. In my case : 8g.
-* `dbms.memory.heap.max_size` : heap maximal size. In my case : 8g.
+* `dbms.memory.pagecache.size` : The amount of memory to use for mapping the store files. We advise 13000m.
+* `dbms.memory.heap.initial_size` : heap initial size. We advise 11000m.
+* `dbms.memory.heap.max_size` : heap maximal size. We advise 11000m.
 * `dbms.connectors.default_listen_address` : uncomment and set it to `0.0.0.0` to allow access to neo4j from outside.
 * `dbms.connector.bolt.listen_address`: uncomment and set it to `0.0.0.0:7687` to allow access to neo4j from outside.
 * `dbms.connector.http.listen_address` : uncomment and set it to `0.0.0.0:7474` to allow access to neo4j from outside.
