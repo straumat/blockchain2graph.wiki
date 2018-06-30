@@ -59,3 +59,7 @@ mvn jgitflow:release-finish
 ```
 git push --tags;git push origin master;git push origin development
 ```
+
+## Docker installation for continious integration.
+* Install docker with [This documentation](https://docs.docker.com/install/linux/docker-ce/debian/#set-up-the-repository).
+* Allow user to use docker without being root : `gpasswd -a $USER docker;newgrp docker`.
