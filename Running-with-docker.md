@@ -1,4 +1,4 @@
-A docker image of blockchain2graph-bitcoin is available here : [https://hub.docker.com/r/straumat/blockchain2graph-bitcoin/](https://hub.docker.com/r/straumat/blockchain2graph-bitcoin/). 
+A docker image of blockchain2graph-bitcoin is available here : [https://hub.docker.com/r/straumat/blockchain2graph-bitcoin-neo4j/](https://hub.docker.com/r/straumat/blockchain2graph-bitcoin-neo4j/). 
 
 The easiest way to run everything (neo4j, bitcoind & blockchain2graph) is to use the docker-compose file we created at [https://gist.github.com/straumat/54edc240554f84c71b81a8d926b8f5be](https://gist.github.com/straumat/54edc240554f84c71b81a8d926b8f5be)
 
