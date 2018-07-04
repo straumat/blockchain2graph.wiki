@@ -177,19 +177,19 @@ useradd -s /usr/sbin/nologin -r -m -d /home/blockchain2graph blockchain2graph
 You can download Blockchain2graph with the command :
 ```
 mkdir /var/blockchain2graph
-wget -O /var/blockchain2graph/blockchain2graph-bitcoin.jar https://github.com/straumat/blockchain2graph/releases/download/version-3.0/blockchain2graph-bitcoin.jar
+wget -O /var/blockchain2graph/blockchain2graph-bitcoin-neo4j.jar https://github.com/straumat/blockchain2graph/releases/download/version-3.0/blockchain2graph-bitcoin-neo4j.jar
 ```
 
 ### Setup rights.
 We will change the owner of the jar
 ```
-chown blockchain2graph:blockchain2graph /var/blockchain2graph/blockchain2graph-bitcoin.jar
+chown blockchain2graph:blockchain2graph /var/blockchain2graph/blockchain2graph-bitcoin-neo4j.jar
 ```
 
 ### Create a service and set configuration.
 We will now create a service to run blockchain2graph : 
 ```
-touch /etc/systemd/system/blockchain2graph-bitcoin.service
+touch /etc/systemd/system/blockchain2graph-bitcoin-neo4j.service
 ```
 Here is the content, change it acording to your configuration : 
 ```
@@ -203,7 +203,7 @@ Environment="BITCOINCORE_HOSTNAME=5.196.65.205"
 Environment="BITCOINCORE_PORT=8332"
 Environment="BITCOINCORE_USERNAME=bitcoinrpc"
 Environment="BITCOINCORE_PASSWORD=JRkDy3tgCYdmCEqY1VdfdfhTswiRva"
-ExecStart=/usr/bin/java -jar /var/blockchain2graph/blockchain2graph-bitcoin.jar SuccessExitStatus=143
+ExecStart=/usr/bin/java -jar /var/blockchain2graph/blockchain2graph-bitcoin-neo4j.jar SuccessExitStatus=143
 
 [Install]
 WantedBy=multi-user.target
