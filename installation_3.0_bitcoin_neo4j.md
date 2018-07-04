@@ -194,7 +194,7 @@ touch /etc/systemd/system/blockchain2graph-bitcoin-neo4j.service
 Here is the content, change it acording to your configuration : 
 ```
 [Unit]
-Description=Blockchain2graph-bitcoin
+Description=Blockchain2graph-bitcoin-neo4j
 After=syslog.target
 
 [Service]
@@ -209,7 +209,7 @@ ExecStart=/usr/bin/java -jar /var/blockchain2graph/blockchain2graph-bitcoin-neo4
 WantedBy=multi-user.target
 
 ```
-You can start blockchain2graph with the command : `service blockchain2graph-bitcoin start`
+You can start blockchain2graph with the command : `service blockchain2graph-bitcoin-neo4j start`
 
 ### Check if blockchain2graph is running.
 You can now connect to the blockchain2graph console at : `http://YOUR_IP:YOUR_PORT/`.
