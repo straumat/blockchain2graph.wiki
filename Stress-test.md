@@ -4,7 +4,7 @@ Stress test :
 
 Build | 1 day | Comments |
 --- | --- | - |
-Build 587 |32 591 blocks | - |
+Build 551 |31 7541 blocks | - |
 
 
 
