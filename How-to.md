@@ -49,11 +49,11 @@ First, change the docker release in docker-compose, then, in the blockchain2grap
 ### Start the release
 First of all, change the docker-compose release number of blockchain2graph.
 ```
-mvn jgitflow:release-start
+mvn gitflow:release-start
 ```
 ### Finalize the release
 ```
-mvn jgitflow:release-finish
+mvn gitflow:release-finish
 ```
 ### Push all commits and tags
 ```
