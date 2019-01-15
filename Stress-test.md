@@ -6,6 +6,7 @@ Build | 1 day | Comments |
 --- | --- | - |
 Build 551 |31 541 blocks | - |
 Build 592 |49 280 blocks | - |
+Build 604 | 46 973 blocks | New neo4j driver |
 
 
 
