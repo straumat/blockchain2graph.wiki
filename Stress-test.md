@@ -9,6 +9,7 @@ Build 592 |49 280 blocks | Neo4j 3.5 |
 Build 595 |48 022 blocks | - |
 Build 604 | 46 973 blocks | New neo4j driver |
 Build 607 | 48 006 blocks | - |
+Build 822 | 118 875 blocks | Bitcoin core 0.18 |
 
 
 
