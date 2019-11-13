@@ -17,7 +17,7 @@ useradd -s /usr/sbin/nologin -r -m -d /home/bitcoin bitcoind
 ### Get the sources.
 ```
 cd /home/bitcoin  
-git clone -b v0.16.1 https://github.com/bitcoin/bitcoin.git
+git clone -b v0.19.0 https://github.com/bitcoin/bitcoin.git
 ```
 
 ### Compile and install.
