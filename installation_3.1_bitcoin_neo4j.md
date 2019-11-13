@@ -1,5 +1,5 @@
 ## Debian server (release 10.x).
-The operation system we choosed is [Debian Stretch](https://www.debian.org/releases/buster/), you can download it [here](https://www.debian.org/distrib/netinst).
+The operation system we choosed is [Debian Buster](https://www.debian.org/releases/buster/), you can download it [here](https://www.debian.org/distrib/netinst).
 
 Some packages need to be installed in order to make blockchain2graph work. You can install them all with this command :
 ```
