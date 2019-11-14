@@ -43,13 +43,15 @@ touch /home/bitcoin/.bitcoin/bitcoin.conf
 This is the content of the configuration file you have to setup :
 
 ```
-rpcuser=bitcoinrpc
-rpcpassword=YOUR_BITCOIND_PASSWORD
+rpcauth=bitcoinrpc:2c36ebb190eba7bb00df12ddda7b5115$f1a1d565e8d6aad38b6c31d4c2d922b7f180b020b83fdf4e7fe77bd825fb6607
 server=1
-txindex=1
 rest=1
-rpcallowip=AN_IP_ADRESS_TO_ALLOW
-rpcallowip=ANOTHER_IP_ADRESS_TO_ALLOW
+txindex=1
+rpcthreads=8
+rpcbind=YOUR_SERVER_IP
+rpcport=8332
+rpcallowip=0.0.0.0/0
+rpcallowip=::/0
 ```
 
 A sample `bitcoin.conf` file is available [here](https://gist.github.com/straumat/9c5b91edeea98ffb5beda9cf7963cfa6).
