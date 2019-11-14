@@ -2,8 +2,10 @@
 The operation system we choosed is [Debian Buster](https://www.debian.org/releases/buster/), you can download it [here](https://www.debian.org/distrib/netinst).
 
 Some packages need to be installed in order to make blockchain2graph work. You can install them all with this command :
-```
-apt-get update;apt-get -y install automake build-essential module-assistant autoconf libssl-dev libboost-dev libboost-chrono-dev libboost-filesystem-dev libboost-program-options-dev libboost-system-dev libboost-test-dev libboost-thread-dev git libtool shtool autogen pkg-config vim libevent-dev wget curl locate ntp htop openjdk-11-jdk;apt-get -y upgrade
+```bash
+apt-get update
+apt-get -y install automake build-essential module-assistant autoconf libssl-dev libboost-dev libboost-chrono-dev libboost-filesystem-dev libboost-program-options-dev libboost-system-dev libboost-test-dev libboost-thread-dev git libtool shtool autogen pkg-config vim libevent-dev wget curl locate ntp htop openjdk-11-jdk
+apt-get -y upgrade
 ```
 
 ## Bitcoin core (release 0.18.x).
