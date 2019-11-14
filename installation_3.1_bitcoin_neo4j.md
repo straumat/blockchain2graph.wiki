@@ -6,7 +6,7 @@ Some packages need to be installed in order to make blockchain2graph work. You c
 apt-get update;apt-get -y install automake build-essential module-assistant autoconf libssl-dev libboost-dev libboost-chrono-dev libboost-filesystem-dev libboost-program-options-dev libboost-system-dev libboost-test-dev libboost-thread-dev git libtool shtool autogen pkg-config vim libevent-dev wget curl locate ntp htop openjdk-11-jdk;apt-get -y upgrade
 ```
 
-## Bitcoin core (release 0.19.x).
+## Bitcoin core (release 0.18.x).
 The next step is now to [download Bitcoin core sources from github](https://github.com/bitcoin/bitcoin/branches), build it and create a Linux daemon.
 
 ### Create a user.
@@ -17,7 +17,7 @@ useradd -s /usr/sbin/nologin -r -m -d /home/bitcoin bitcoind
 ### Get the sources.
 ```
 cd /home/bitcoin  
-git clone -b v0.19.0 https://github.com/bitcoin/bitcoin.git
+git clone -b v0.18.1 https://github.com/bitcoin/bitcoin.git
 ```
 
 ### Compile and install.
