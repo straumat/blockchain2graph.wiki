@@ -48,13 +48,14 @@ server=1
 rest=1
 txindex=1
 rpcthreads=8
-rpcbind=YOUR_SERVER_IP
+rpcbind=127.0.0.1
+rpcbind=YOUR_PUBLIC_SERVER_IP
 rpcport=8332
 rpcallowip=0.0.0.0/0
 rpcallowip=::/0
 ```
 
-A sample `bitcoin.conf` file is available [here](https://gist.github.com/straumat/9c5b91edeea98ffb5beda9cf7963cfa6).
+In the file above, replace `YOUR_PUBLIC_SERVER_IP` by your server public IP address if you want the API to be called from outside. A sample `bitcoin.conf` file is available [here](https://gist.github.com/straumat/9c5b91edeea98ffb5beda9cf7963cfa6).
 
 ### Setup the linux service.
 Now, you have to create a file named `bitcoind` in `/etc/init.d/` with the command : 
