@@ -156,7 +156,7 @@ According to your needs, you can change the neo4 configuration ( `/etc/neo4j/neo
 * `dbms.connector.https.listen_address` : uncomment and set it to `0.0.0.0:7473` to allow access to neo4j from outside.
 
 ### Check if neo4j is running.
-In the console, type `service neo4j status`, you should get a reponse looking like this : 
+In the console, type `/usr/sbin/service neo4j status`, you should get a reponse looking like this : 
 ```
 ● neo4j.service - Neo4j Graph Database
    Loaded: loaded (/lib/systemd/system/neo4j.service; disabled; vendor preset: enabled)
