@@ -176,14 +176,14 @@ _note : wait a bit before running this command because neo4j needs some time to 
 
 ### Create a user.
 ```
-useradd -s /usr/sbin/nologin -r -m -d /home/blockchain2graph blockchain2graph
+/usr/sbin/useradd -s /usr/sbin/nologin -r -m -d /home/blockchain2graph blockchain2graph
 ```
 
 ### Download Blockchain2graph.
 You can download Blockchain2graph with the command :
 ```
 mkdir /var/blockchain2graph
-wget -O /var/blockchain2graph/blockchain2graph-bitcoin-neo4j.jar https://github.com/straumat/blockchain2graph/releases/download/version-3.0/blockchain2graph-bitcoin-neo4j.jar
+wget -O /var/blockchain2graph/blockchain2graph-bitcoin-neo4j.jar https://github.com/straumat/blockchain2graph/releases/download/version-3.1/blockchain2graph-bitcoin-neo4j.jar
 ```
 
 ### Setup rights.
