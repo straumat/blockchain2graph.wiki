@@ -13,7 +13,7 @@ The next step is now to [download Bitcoin core sources from github](https://gith
 
 ### Create a user.
 ```
-useradd -s /usr/sbin/nologin -r -m -d /home/bitcoin bitcoind
+/usr/sbin/useradd -s /usr/sbin/nologin -r -m -d /home/bitcoin bitcoind
 ```
 
 ### Get the sources.
