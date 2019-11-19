@@ -70,7 +70,7 @@ chmod +x /etc/init.d/bitcoind
 ```
 and finally, add it as a system init script :
 ```
-update-rc.d bitcoind defaults
+/usr/sbin/update-rc.d bitcoind defaults
 ```
 
 ### Check if bitcoind is running.
