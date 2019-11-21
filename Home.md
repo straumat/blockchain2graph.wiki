@@ -1,7 +1,7 @@
 [A docker image is available !](https://github.com/straumat/blockchain2graph/wiki/Running-with-docker)
 
 * Blockchain2graph installation
-  * [Release 3.0 (bitcoin & neo4j)](https://github.com/straumat/blockchain2graph/wiki/installation_3.1_bitcoin_neo4j)
+  * [Release 3.1 (bitcoin & neo4j)](https://github.com/straumat/blockchain2graph/wiki/installation_3.1_bitcoin_neo4j)
   * [Release 3.0 (bitcoin & neo4j)](https://github.com/straumat/blockchain2graph/wiki/installation_3.0_bitcoin_neo4j)
   * [Release 2.2](https://github.com/straumat/blockchain2graph/wiki/installation_2.2)
   * [Release 2.1](https://github.com/straumat/blockchain2graph/wiki/installation_2.1)
