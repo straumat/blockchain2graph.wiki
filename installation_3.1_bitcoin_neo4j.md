@@ -219,9 +219,14 @@ ExecStart=/usr/bin/java -jar /var/blockchain2graph/blockchain2graph-bitcoin-neo4
 
 [Install]
 WantedBy=multi-user.target
-
 ```
 You can start blockchain2graph with the command : `/usr/sbin/service blockchain2graph-bitcoin-neo4j start`
+
+### Make neo4j start automatically.
+
+```
+systemctl enable blockchain2graph-bitcoin-neo4j
+```
 
 ### Check if blockchain2graph is running.
 You can now connect to the blockchain2graph console at : `http://YOUR_IP:YOUR_PORT/`.
