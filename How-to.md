@@ -46,6 +46,13 @@ On your computer, run `jvisualvm` and connect to your server.
 
 First, change the docker release in docker-compose, then, in the blockchain2graph directory.
 
+
+### Switching remote URLs from HTTPS to SSH
+
+Use `git remote -v` to check if in https ou ssh. 
+
+Switch to ssh : `git remote set-url origin git@github.com:straumat/blockchain2graph.git`
+
 ### Start the release
 First of all, change the docker-compose release number of blockchain2graph.
 ```
