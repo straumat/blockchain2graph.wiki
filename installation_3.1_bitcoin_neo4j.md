@@ -150,10 +150,10 @@ According to your needs, you can change the neo4 configuration ( `/etc/neo4j/neo
 * `dbms.memory.pagecache.size` : The amount of memory to use for mapping the store files. We advise 13000m.
 * `dbms.memory.heap.initial_size` : heap initial size. We advise 11000m.
 * `dbms.memory.heap.max_size` : heap maximal size. We advise 11000m.
-* `dbms.connectors.default_listen_address` : uncomment and set it to `0.0.0.0` to allow access to neo4j from outside.
-* `dbms.connector.bolt.listen_address`: uncomment and set it to `0.0.0.0:7687` to allow access to neo4j from outside.
-* `dbms.connector.http.listen_address` : uncomment and set it to `0.0.0.0:7474` to allow access to neo4j from outside.
-* `dbms.connector.https.listen_address` : uncomment and set it to `0.0.0.0:7473` to allow access to neo4j from outside.
+* `dbms.connectors.default_listen_address` : uncomment.
+* `dbms.connector.bolt.listen_address`: uncomment.
+* `dbms.connector.http.listen_address` : uncomment.
+* `dbms.connector.https.listen_address` : uncomment.
 
 ### Check if neo4j is running.
 In the console, type `/usr/sbin/service neo4j status`, you should get a reponse looking like this : 
