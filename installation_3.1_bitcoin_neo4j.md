@@ -164,6 +164,12 @@ In the console, type `/usr/sbin/service neo4j status`, you should get a reponse 
  Main PID: 2397 (java)
 ```
 
+### Make neo4j start automatically.
+
+```
+systemctl enable neo4j
+```
+
 ### Change database password.
 To change the neo4J default password, use the command line :
 ```
