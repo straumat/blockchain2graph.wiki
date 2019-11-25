@@ -8,7 +8,7 @@ apt-get -y install automake build-essential module-assistant autoconf libssl-dev
 apt-get -y upgrade
 ```
 
-## Bitcoin core (release 0.18.x).
+## Bitcoin core (release 0.19.x).
 The next step is now to [download Bitcoin core sources from github](https://github.com/bitcoin/bitcoin/branches), build it and create a Linux daemon.
 
 ### Create a user.
@@ -19,7 +19,7 @@ The next step is now to [download Bitcoin core sources from github](https://gith
 ### Get the sources.
 ```
 cd /home/bitcoin  
-git clone -b v0.18.1 https://github.com/bitcoin/bitcoin.git
+git clone -b v0.19.0.1 https://github.com/bitcoin/bitcoin.git
 ```
 
 ### Compile and install.
